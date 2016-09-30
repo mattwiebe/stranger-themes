@@ -15,23 +15,24 @@ function getComponentById( componentId ) {
   return componentMap[ componentId ] || getNotFoundComponent( componentId );
 }
 
-function buildComponentFromConfig( componentConfig ) {
+function buildComponentFromConfig( componentConfig, componentData ) {
   const { id, componentId, children } = componentConfig;
   const FoundComponent = getComponentById( componentId );
-  const childComponents = children ? children.map( buildComponentFromConfig ) : null;
-  return <FoundComponent key={ id }>{ childComponents }</FoundComponent>;
+  const childComponents = children ? children.map( child => buildComponentFromConfig( child, componentData ) ) : null;
+  const componentProps = componentData[ id ] || {};
+  return <FoundComponent key={ id } {...componentProps}>{ childComponents }</FoundComponent>;
 }
 
-function buildComponentsFromTheme( themeConfig ) {
+function buildComponentsFromTheme( themeConfig, componentData ) {
   if ( ! themeConfig._root ) {
     return <p>themeConfig must contain a `_root` component!</p>
   }
-  return buildComponentFromConfig( themeConfig._root );
+  return buildComponentFromConfig( themeConfig._root, componentData );
 }
 
 class Builder extends Component {
   render() {
-    const children = buildComponentsFromTheme( this.props.themeConfig );
+    const children = buildComponentsFromTheme( this.props.themeConfig, this.props.componentData );
     return (
       <div>
         { children }
@@ -42,6 +43,7 @@ class Builder extends Component {
 
 Builder.propTypes = {
   themeConfig: PropTypes.object.isRequired,
+  componentData: PropTypes.object.isRequired,
 };
 
 export default Builder;

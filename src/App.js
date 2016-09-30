@@ -4,6 +4,21 @@ import './App.css';
 import Builder from './Builder';
 
 class App extends Component {
+  constructor( props ) {
+    super( props );
+    this.state = {};
+    this.fetchDataFromServer = this.fetchDataFromServer.bind( this );
+  }
+
+  fetchDataFromServer() {
+    const dataFromServer = {
+      test1: {
+        text: 'This text widget got its data from the server!',
+      },
+    };
+    this.setState( { dataFromServer } );
+  }
+
   render() {
     const themeConfig = {
       _root: { id: 'layout', componentId: 'LayoutComponent',
@@ -20,9 +35,10 @@ class App extends Component {
         <div className="App-header">
           <img src={logo} className="App-logo" alt="logo" />
           <h2>Welcome to Prometheus</h2>
+          { this.state.dataFromServer ? <span/> : <button onClick={ this.fetchDataFromServer }>Click to load component data</button> }
         </div>
         <div className="App-intro">
-          <Builder themeConfig={ themeConfig } />
+          <Builder themeConfig={ themeConfig } componentData={ this.state.dataFromServer || {} } />
         </div>
       </div>
     );
