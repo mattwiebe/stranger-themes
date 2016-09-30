@@ -6,7 +6,13 @@ import Builder from './Builder';
 class App extends Component {
   render() {
     const themeConfig = {
-      _root: { id: 'test', componentId: 'TextWidget' }
+      _root: { id: 'layout', componentId: 'LayoutComponent',
+        children: [
+          { id: 'test1', componentId: 'TextWidget' },
+          { id: 'test2', componentId: 'TextWidget' },
+          { id: 'test3', componentId: 'TextWidget' },
+        ]
+      }
     };
 
     return (
