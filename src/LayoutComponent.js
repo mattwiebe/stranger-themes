@@ -1,16 +1,11 @@
-import React, { Component } from 'react';
+import React from 'react';
 
-class LayoutComponent extends Component {
-  render() {
-    return (
-      <div>
-        { this.props.children }
-      </div>
-    );
-  }
+const LayoutComponent = ( { children } ) => {
+  return (
+    <div>
+    { children }
+    </div>
+  );
 }
-
-LayoutComponent.propTypes = {
-};
 
 export default LayoutComponent;
