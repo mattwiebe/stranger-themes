@@ -15,6 +15,9 @@ class App extends Component {
       test1: {
         text: 'This text widget got its data from the server!',
       },
+      test2: {
+        text: 'This text widget replaced its theme data with data from the server!',
+      },
     };
     this.setState( { dataFromServer } );
   }
@@ -24,7 +27,7 @@ class App extends Component {
       _root: { id: 'layout', componentId: 'LayoutComponent',
         children: [
           { id: 'test1', componentId: 'TextWidget' },
-          { id: 'test2', componentId: 'TextWidget' },
+          { id: 'test2', componentId: 'TextWidget', props: { text: 'This text widget got its data from the theme.' } },
           { id: 'test3', componentId: 'TextWidget' },
         ]
       }

@@ -16,10 +16,10 @@ function getComponentById( componentId ) {
 }
 
 function buildComponentFromConfig( componentConfig, componentData ) {
-  const { id, componentId, children } = componentConfig;
+  const { id, componentId, children, props } = componentConfig;
   const FoundComponent = getComponentById( componentId );
   const childComponents = children ? children.map( child => buildComponentFromConfig( child, componentData ) ) : null;
-  const componentProps = componentData[ id ] || {};
+  const componentProps = Object.assign( props || {}, componentData[ id ] || {} );
   return <FoundComponent key={ id } {...componentProps}>{ childComponents }</FoundComponent>;
 }
 
