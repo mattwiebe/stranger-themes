@@ -18,6 +18,12 @@ class App extends Component {
       test2: {
         text: 'This text widget replaced its theme data with data from the server!',
       },
+      headerText: {
+        text: 'Kubrick'
+      },
+      taglineText: {
+        text: 'A classic WordPress.com theme'
+      },
     };
     this.setState( { dataFromServer } );
   }
@@ -26,7 +32,7 @@ class App extends Component {
     const themeConfig = {
       _styles: {
         siteLayout: `
-        background-color: #d5d6d7;
+        background-color: #e7e7e7;
         height: 100vh;
 `,
         pageLayout: `
@@ -39,15 +45,35 @@ class App extends Component {
 `,
         contentLayout: `
         padding: 0 0 20px 45px;
-        margin: 0;
+        margin: 1.2em 0 0 0;
         width: 450px;
 `,
         TextWidget: `margin: 10px;`,
+        headerLayout: `
+        margin: 10px;
+        height: 192px;
+        text-align: center;
+        background: linear-gradient(to top, rgba(64,129,183,1) 0%, rgba(104,171,229,1) 100%);
+        border-radius: 10px;
+`,
+        headerText: `
+        color: #fff;
+        padding-top: 70px;
+        font-size: 2em;
+        font-weight: bold;
+`,
+        taglineText: `color: #fff;`,
       },
       _root: { id: 'siteLayout', componentId: 'LayoutComponent',
         children: [
           { id: 'pageLayout', componentId: 'LayoutComponent',
             children: [
+              { id: 'headerLayout', componentId: 'LayoutComponent',
+                children: [
+                  { id: 'headerText', componentId: 'TextWidget', props: { text: 'Header Text' } },
+                  { id: 'taglineText', componentId: 'TextWidget', props: { text: 'Tagline text' } },
+                ]
+              },
               { id: 'contentLayout', componentId: 'LayoutComponent',
                 children: [
                   { id: 'test1', componentId: 'TextWidget' },
