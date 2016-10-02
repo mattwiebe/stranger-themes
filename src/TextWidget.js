@@ -1,9 +1,10 @@
 import React from 'react';
+import classNames from 'classnames';
 
-const TextWidget = ( { text } ) => {
+const TextWidget = ( { text, className, componentClassName } ) => {
   return (
-    <div>
-    { text || 'This is a text widget!' }
+    <div className={ classNames( 'TextWidget', className, componentClassName ) }>
+    { text || 'This is a text widget with no data!' }
     </div>
   );
 };

@@ -1,8 +1,9 @@
 import React from 'react';
+import classNames from 'classnames';
 
-const LayoutComponent = ( { children } ) => {
+const LayoutComponent = ( { children, className, componentClassName } ) => {
   return (
-    <div>
+    <div className={ classNames( 'LayoutComponent', className, componentClassName ) }>
     { children }
     </div>
   );
