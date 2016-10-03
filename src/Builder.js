@@ -1,10 +1,14 @@
 import React, { Component, PropTypes } from 'react';
 import TextWidget from './TextWidget';
+import BlogPost from './BlogPost';
+import RecentPosts from './RecentPosts';
 import LayoutComponent from './LayoutComponent';
 import Styles from './Styles';
 
 const componentMap = {
   'TextWidget': TextWidget,
+  'BlogPost': BlogPost,
+  'RecentPosts': RecentPosts,
   'LayoutComponent': LayoutComponent,
 };
 
