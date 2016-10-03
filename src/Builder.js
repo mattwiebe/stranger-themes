@@ -20,25 +20,19 @@ function getComponentById( componentId ) {
   return componentMap[ componentId ] || getNotFoundComponent( componentId );
 }
 
-function buildComponentFromConfig( componentConfig, styles, componentData ) {
+function buildComponentFromConfig( componentConfig, componentData ) {
   const { id, componentId, children, props } = componentConfig;
-  const componentStyles = getStylesForComponent( componentConfig, styles );
   const FoundComponent = getComponentById( componentId );
-  const childComponents = children ? children.map( child => buildComponentFromConfig( child, styles, componentData ) ) : null;
-  const componentProps = Object.assign( props || {}, componentData[ id ] || {}, { componentClassName: id, componentStyles } );
+  const childComponents = children ? children.map( child => buildComponentFromConfig( child, componentData ) ) : null;
+  const componentProps = Object.assign( props || {}, componentData[ id ] || {}, { componentClassName: id } );
   return <FoundComponent key={ id } {...componentProps}>{ childComponents }</FoundComponent>;
-}
-
-function getStylesForComponent( componentConfig, styles ) {
-  const { id, componentId } = componentConfig;
-  return styles[ componentId ] || '' + styles[ id ] || '';
 }
 
 function buildComponentsFromTheme( themeConfig, componentData ) {
   if ( ! themeConfig._root ) {
     return <p>themeConfig must contain a `_root` component!</p>
   }
-  return buildComponentFromConfig( themeConfig._root, themeConfig._styles || {}, componentData );
+  return buildComponentFromConfig( themeConfig._root, componentData );
 }
 
 function buildStyleBlock( key, styleString ) {
