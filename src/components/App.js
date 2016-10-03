@@ -16,6 +16,10 @@ class App extends Component {
     this.setState( { dataFromServer } );
   }
 
+  componentDidMount() {
+    this.fetchDataFromServer();
+  }
+
   render() {
     return (
       <div className="App">
