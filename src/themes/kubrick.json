@@ -10,10 +10,15 @@
 			"padding: 0;"
 		],
 		"contentLayout": [
+			"font-family: 'Lucida Grande',Verdana,Arial,Sans-Serif;",
 			"padding: 0 0 20px 45px;",
-			"display: flex;"
+			"display: flex;",
+			"justify-content: space-between;"
 		],
-		"myPosts": "width: 450px;margin: 1.2em 0 0 0;",
+		"myPosts": [
+			"width: 450px;",
+			"margin: 1.9em 0 0 0;"
+		],
 		"headerLayout": [
 			"margin: 10px 10px 0 10px;",
 			"height: 192px;",
@@ -24,26 +29,33 @@
 		"headerText": [
 			"color: #fff;",
 			"padding-top: 70px;",
-			"font-size: 2em;",
+			"font-family: 'Trebuchet MS','Lucida Grande',Verdana,Arial,Sans-Serif;",
+			"font-size: 2.5em;",
 			"font-weight: bold;"
 		],
-		"taglineText": "color: #fff;",
+		"taglineText": [
+			"color: #fff;",
+			"font-size:0.8em;"
+		],
 		"BlogPost__title": {
 			"style": [
 				"color: #333;",
+				"font-family: 'Trebuchet MS','Lucida Grande',Verdana,Arial,Sans-Serif;",
 				"font-size: 1.2em;",
 				"font-weight: bold;",
 				"text-decoration: none;"
 			],
 			":hover": "color: #06c;"
 		},
-		"BlogPost__dateAndAuthor": "font-size: 0.8em;",
+		"BlogPost__dateAndAuthor": [
+			"font-size: 0.68em;",
+			"color: #777"
+		],
 		"BlogPost__content": "margin-top: 10px;font-size: 12px;",
 		"sidebarLayout": [
 			"width: 190px;",
 			"background-color: #f9f9f9;",
-			"padding: 1.2em;",
-			"flex: 1;"
+			"padding: 1.2em;"
 		]
 	},
 	"_root": { "id": "siteLayout", "componentId": "LayoutComponent",
