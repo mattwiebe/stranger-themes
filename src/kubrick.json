@@ -7,7 +7,10 @@
 		"headerLayout": "margin: 10px 10px 0 10px;height: 192px;text-align: center;background: linear-gradient(to top, rgba(64,129,183,1) 0%, rgba(104,171,229,1) 100%);border-radius: 10px;",
 		"headerText": "color: #fff;padding-top: 70px;font-size: 2em;font-weight: bold;",
 		"taglineText": "color: #fff;",
-		"BlogPost__title": "color: #333;font-size: 1.2em;font-weight: bold;text-decoration: none;",
+		"BlogPost__title": {
+			"style": "color: #333;font-size: 1.2em;font-weight: bold;text-decoration: none;",
+			":hover": "color: #06c;"
+		},
 		"BlogPost__dateAndAuthor": "font-size: 0.8em;",
 		"BlogPost__content": "margin-top: 10px;font-size: 12px;",
 		"sidebarLayout": "width: 190px;background-color: #f9f9f9;padding: 1.2em;flex: 1;"

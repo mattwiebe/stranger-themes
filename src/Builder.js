@@ -35,9 +35,16 @@ function buildComponentsFromTheme( themeConfig, componentData ) {
   return buildComponentFromConfig( themeConfig._root, componentData );
 }
 
-function buildStyleBlock( key, styleString ) {
+function buildHoverStyle( key, styleString ) {
   const strippedStyle = styleString.split( /\s*\n\s*/ ).join( '' );
-  return `.${ key }{${ strippedStyle }}`;
+  return `.${ key }:hover{${ strippedStyle }}`;
+}
+
+function buildStyleBlock( key, style ) {
+  const styleString = style.style || style;
+  const strippedStyle = styleString.split( /\s*\n\s*/ ).join( '' );
+  const hoverStyle = style[ ':hover' ] ? buildHoverStyle( key, style[ ':hover' ] ) : '';
+  return `.${ key }{${ strippedStyle }}` + hoverStyle;
 }
 
 function buildStylesFromTheme( themeConfig ) {
