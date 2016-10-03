@@ -61,12 +61,14 @@ Hey there where ya goin’, not exactly knowin’, who says you have to call jus
 `,
         contentLayout: `
         padding: 0 0 20px 45px;
-        margin: 1.2em 0 0 0;
-        width: 450px;
+        display: flex;
 `,
-        TextWidget: `margin: 10px;`,
+        myPosts: `
+        width: 450px;
+        margin: 1.2em 0 0 0;
+`,
         headerLayout: `
-        margin: 10px;
+        margin: 10px 10px 0 10px;
         height: 192px;
         text-align: center;
         background: linear-gradient(to top, rgba(64,129,183,1) 0%, rgba(104,171,229,1) 100%);
@@ -92,6 +94,12 @@ Hey there where ya goin’, not exactly knowin’, who says you have to call jus
         margin-top: 10px;
         font-size: 12px;
 `,
+        sidebarLayout: `
+        width: 190px;
+        background-color: #f9f9f9;
+        padding: 1.2em;
+        flex: 1;
+`,
       },
       _root: { id: 'siteLayout', componentId: 'LayoutComponent',
         children: [
@@ -106,11 +114,15 @@ Hey there where ya goin’, not exactly knowin’, who says you have to call jus
               { id: 'contentLayout', componentId: 'LayoutComponent',
                 children: [
                   { id: 'myPosts', componentId: 'RecentPosts' },
-                  { id: 'test1', componentId: 'TextWidget' },
-                  { id: 'test2', componentId: 'TextWidget', props: { text: 'This text widget got its data from the theme.' } },
-                  { id: 'test3', componentId: 'TextWidget' },
+                  { id: 'sidebarLayout', componentId: 'LayoutComponent',
+                    children: [
+                      { id: 'test1', componentId: 'TextWidget' },
+                      { id: 'test2', componentId: 'TextWidget', props: { text: 'This text widget got its data from the theme.' } },
+                      { id: 'test3', componentId: 'TextWidget' },
+                    ]
+                  }
                 ]
-              }
+              },
             ]
           }
         ]
