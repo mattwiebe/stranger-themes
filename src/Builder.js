@@ -35,16 +35,31 @@ function buildComponentsFromTheme( themeConfig, componentData ) {
   return buildComponentFromConfig( themeConfig._root, componentData );
 }
 
-function buildHoverStyle( key, styleString ) {
-  const strippedStyle = styleString.split( /\s*\n\s*/ ).join( '' );
-  return `.${ key }:hover{${ strippedStyle }}`;
+function buildHoverStyle( key, style ) {
+  return `.${ key }:hover{${ getStyleStringFromStyleData( style ) }}`;
+}
+
+function minifyStyleString( styleString ) {
+  return styleString.split( /\s*\n\s*/ ).join( '' );
+}
+
+function joinStyleArray( styleArray ) {
+  return styleArray.join( '' );
+}
+
+function getStyleStringFromStyleData( style ) {
+  if ( style.style ) {
+    return getStyleStringFromStyleData( style.style );
+  }
+  if ( Array.isArray( style ) ) {
+    return minifyStyleString( joinStyleArray( style ) );
+  }
+  return minifyStyleString( style );
 }
 
 function buildStyleBlock( key, style ) {
-  const styleString = style.style || style;
-  const strippedStyle = styleString.split( /\s*\n\s*/ ).join( '' );
   const hoverStyle = style[ ':hover' ] ? buildHoverStyle( key, style[ ':hover' ] ) : '';
-  return `.${ key }{${ strippedStyle }}` + hoverStyle;
+  return `.${ key }{${ getStyleStringFromStyleData( style ) }}` + hoverStyle;
 }
 
 function buildStylesFromTheme( themeConfig ) {
