@@ -1,5 +1,5 @@
 import React, { Component, PropTypes } from 'react';
-import Styles from 'src/Styles';
+import Styles from 'src/components/Styles';
 import { buildStylesFromTheme } from 'src/lib/styles';
 import { buildComponentsFromTheme } from 'src/lib/component-builder';
 

@@ -1,8 +1,8 @@
 import React from 'react';
-import TextWidget from 'src/TextWidget';
-import BlogPost from 'src/BlogPost';
-import RecentPosts from 'src/RecentPosts';
-import LayoutComponent from 'src/LayoutComponent';
+import TextWidget from 'src/components/TextWidget';
+import BlogPost from 'src/components/BlogPost';
+import RecentPosts from 'src/components/RecentPosts';
+import LayoutComponent from 'src/components/LayoutComponent';
 
 const componentMap = {
   'TextWidget': TextWidget,

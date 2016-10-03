@@ -1,6 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
-import BlogPost from 'src/BlogPost';
+import BlogPost from 'src/components/BlogPost';
 
 const RecentPosts = ( { posts, className, componentClassName } ) => {
   return (

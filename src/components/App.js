@@ -1,8 +1,8 @@
 import React, { Component } from 'react';
-import logo from './logo.svg';
+import logo from 'src/logo.svg';
 import './App.css';
-import Builder from 'src/Builder';
-import themeConfig from 'src/kubrick.json';
+import Builder from 'src/components/Builder';
+import themeConfig from 'src/themes/kubrick.json';
 
 class App extends Component {
   constructor( props ) {
