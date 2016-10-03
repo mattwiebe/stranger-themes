@@ -4,6 +4,7 @@ import BlogPost from './BlogPost';
 import RecentPosts from './RecentPosts';
 import LayoutComponent from './LayoutComponent';
 import Styles from './Styles';
+import { buildStylesFromTheme } from './lib/styles';
 
 const componentMap = {
   'TextWidget': TextWidget,
@@ -33,40 +34,6 @@ function buildComponentsFromTheme( themeConfig, componentData ) {
     return <p>themeConfig must contain a `_root` component!</p>
   }
   return buildComponentFromConfig( themeConfig._root, componentData );
-}
-
-function buildHoverStyle( key, style ) {
-  return `.${ key }:hover{${ getStyleStringFromStyleData( style ) }}`;
-}
-
-function minifyStyleString( styleString ) {
-  return styleString.split( /\s*\n\s*/ ).join( '' );
-}
-
-function joinStyleArray( styleArray ) {
-  return styleArray.join( '' );
-}
-
-function getStyleStringFromStyleData( style ) {
-  if ( style.style ) {
-    return getStyleStringFromStyleData( style.style );
-  }
-  if ( Array.isArray( style ) ) {
-    return minifyStyleString( joinStyleArray( style ) );
-  }
-  return minifyStyleString( style );
-}
-
-function buildStyleBlock( key, style ) {
-  const hoverStyle = style[ ':hover' ] ? buildHoverStyle( key, style[ ':hover' ] ) : '';
-  return `.${ key }{${ getStyleStringFromStyleData( style ) }}` + hoverStyle;
-}
-
-function buildStylesFromTheme( themeConfig ) {
-  const stylesByComponent = themeConfig._styles || {};
-  return Object.keys( stylesByComponent )
-    .map( key => buildStyleBlock( key, stylesByComponent[ key ] ) )
-    .join( '' );
 }
 
 class Builder extends Component {
