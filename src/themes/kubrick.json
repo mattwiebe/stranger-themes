@@ -66,7 +66,8 @@
 			"width: 190px;",
 			"background-color: #f9f9f9;",
 			"padding: 1.2em;"
-		]
+		],
+		"SearchWidget": "text-align: center;"
 	},
 	"_root": { "id": "siteLayout", "componentType": "LayoutComponent",
 		"children": [
