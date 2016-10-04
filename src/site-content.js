@@ -1,10 +1,4 @@
 export default {
-  test1: {
-    text: 'This text widget got its data from the server!',
-  },
-  test2: {
-    text: 'This text widget replaced its theme data with data from the server!',
-  },
   headerText: {
     text: 'Kubrick'
   },

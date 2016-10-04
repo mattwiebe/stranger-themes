@@ -49,8 +49,8 @@ class Builder {
 		echo $component->render();
 	}
 
-	public function createElement( $componentId, $props = [], $children = [] ) {
-		return new $componentId( $props, $children );
+	public function createElement( $componentType, $props = [], $children = [] ) {
+		return new $componentType( $props, $children );
 	}
 
 	private function getComponentById( $id ) {
@@ -62,7 +62,7 @@ class Builder {
 	}
 
 	private function buildComponentFromConfig( $componentConfig, $componentData ) {
-		$foundComponent = $this->getComponentById( $componentConfig['componentId'] );
+		$foundComponent = $this->getComponentById( $componentConfig['componentType'] );
 		$childComponents = isset( $componentConfig['children'] ) ? array_map( function( $child ) use ( &$componentData ) {
 			return $this->buildComponentFromConfig( $child, $componentData );
 		}, $componentConfig['children'] ) : [];
@@ -83,11 +83,11 @@ class Builder {
 		$themeConfig = [
 			'_root' => [
 				'id' => 'layout',
-				'componentId' => 'LayoutComponent',
+				'componentType' => 'LayoutComponent',
 				'children' => [
-					[ 'id' => 'test1', 'componentId' => 'TextWidget' ],
-					[ 'id' => 'test2', 'componentId' => 'TextWidget', 'props' => [ 'text' => 'This text widget got its data from the theme.' ] ],
-					[ 'id' => 'test3', 'componentId' => 'TextWidget' ],
+					[ 'id' => 'test1', 'componentType' => 'TextWidget' ],
+					[ 'id' => 'test2', 'componentType' => 'TextWidget', 'props' => [ 'text' => 'This text widget got its data from the theme.' ] ],
+					[ 'id' => 'test3', 'componentType' => 'TextWidget' ],
 				]
 			]
 		];

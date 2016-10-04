@@ -58,24 +58,22 @@
 			"padding: 1.2em;"
 		]
 	},
-	"_root": { "id": "siteLayout", "componentId": "LayoutComponent",
+	"_root": { "id": "siteLayout", "componentType": "LayoutComponent",
 		"children": [
-			{ "id": "pageLayout", "componentId": "LayoutComponent",
+			{ "id": "pageLayout", "componentType": "LayoutComponent",
 				"children": [
-					{ "id": "headerLayout", "componentId": "LayoutComponent",
+					{ "id": "headerLayout", "componentType": "LayoutComponent",
 						"children": [
-							{ "id": "headerText", "componentId": "TextWidget", "props": { "text": "Header Text" } },
-							{ "id": "taglineText", "componentId": "TextWidget", "props": { "text": "Tagline text" } }
+							{ "id": "headerText", "componentType": "TextWidget", "props": { "text": "Header Text" } },
+							{ "id": "taglineText", "componentType": "TextWidget", "props": { "text": "Tagline text" } }
 						]
 					},
-					{ "id": "contentLayout", "componentId": "LayoutComponent",
+					{ "id": "contentLayout", "componentType": "LayoutComponent",
 						"children": [
-							{ "id": "myPosts", "componentId": "RecentPosts" },
-							{ "id": "sidebarLayout", "componentId": "LayoutComponent",
+							{ "id": "myPosts", "componentType": "RecentPosts" },
+							{ "id": "sidebarLayout", "componentType": "LayoutComponent",
 								"children": [
-									{ "id": "test1", "componentId": "TextWidget" },
-									{ "id": "test2", "componentId": "TextWidget", "props": { "text": "This text widget got its data from the theme." } },
-									{ "id": "test3", "componentId": "TextWidget" }
+									{ "id": "sidebarSearch", "componentType": "SearchWidget" }
 								]
 							}
 						]

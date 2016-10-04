@@ -11,17 +11,17 @@ const componentMap = {
   'LayoutComponent': LayoutComponent,
 };
 
-function getNotFoundComponent( componentId ) {
-  return () => <p>I could not find the component '{componentId}'!</p>;
+function getNotFoundComponent( componentType ) {
+  return () => <p>I could not find the component '{componentType}'!</p>;
 }
 
-function getComponentById( componentId ) {
-  return componentMap[ componentId ] || getNotFoundComponent( componentId );
+function getComponentById( componentType ) {
+  return componentMap[ componentType ] || getNotFoundComponent( componentType );
 }
 
 function buildComponentFromConfig( componentConfig, componentData ) {
-  const { id, componentId, children, props } = componentConfig;
-  const FoundComponent = getComponentById( componentId );
+  const { id, componentType, children, props } = componentConfig;
+  const FoundComponent = getComponentById( componentType );
   const childComponents = children ? children.map( child => buildComponentFromConfig( child, componentData ) ) : null;
   const componentProps = Object.assign( props || {}, componentData[ id ] || {}, { componentClassName: id } );
   return <FoundComponent key={ id } {...componentProps}>{ childComponents }</FoundComponent>;
