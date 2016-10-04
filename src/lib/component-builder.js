@@ -1,14 +1,18 @@
 import React from 'react';
 import TextWidget from 'src/components/TextWidget';
+import HeaderText from 'src/components/HeaderText';
 import BlogPost from 'src/components/BlogPost';
 import RecentPosts from 'src/components/RecentPosts';
 import LayoutComponent from 'src/components/LayoutComponent';
+import RowComponent from 'src/components/RowComponent';
 
 const componentMap = {
   'TextWidget': TextWidget,
+  'HeaderText': HeaderText,
   'BlogPost': BlogPost,
   'RecentPosts': RecentPosts,
   'LayoutComponent': LayoutComponent,
+  'RowComponent': RowComponent,
 };
 
 function getNotFoundComponent( componentType ) {
