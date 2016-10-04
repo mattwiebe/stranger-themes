@@ -1,9 +1,7 @@
 export default {
   headerText: {
-    text: 'Kubrick'
-  },
-  taglineText: {
-    text: 'A classic WordPress.com theme'
+    siteTitle: 'Kubrick',
+    siteTagline: 'A classic WordPress.com theme'
   },
   myPosts: {
     posts: [

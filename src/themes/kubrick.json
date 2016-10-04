@@ -9,11 +9,13 @@
 			"background-color: white;",
 			"padding: 0;"
 		],
-		"contentLayout": [
-			"font-family: 'Lucida Grande',Verdana,Arial,Sans-Serif;",
-			"padding: 0 0 20px 45px;",
+		"RowComponent": [
 			"display: flex;",
 			"justify-content: space-between;"
+		],
+		"contentLayout": [
+			"font-family: 'Lucida Grande',Verdana,Arial,Sans-Serif;",
+			"padding: 0 0 20px 45px;"
 		],
 		"myPosts": [
 			"width: 450px;",
@@ -26,17 +28,25 @@
 			"background: linear-gradient(to top, rgba(64,129,183,1) 0%, rgba(104,171,229,1) 100%);",
 			"border-radius: 10px;"
 		],
-		"headerText": [
-			"color: #fff;",
-			"padding-top: 70px;",
-			"font-family: 'Trebuchet MS','Lucida Grande',Verdana,Arial,Sans-Serif;",
-			"font-size: 2.5em;",
-			"font-weight: bold;"
-		],
-		"taglineText": [
-			"color: #fff;",
-			"font-size:0.8em;"
-		],
+		"headerText": {
+			"style": [
+				"flex: 1;"
+			],
+			"children": {
+				"HeaderText__title": [
+					"color: #fff;",
+					"padding-top: 70px;",
+					"margin: 0;",
+					"font-family: 'Trebuchet MS','Lucida Grande',Verdana,Arial,Sans-Serif;",
+					"font-size: 2.5em;",
+					"font-weight: bold;"
+				],
+				"HeaderText__tagline": [
+					"color: #fff;",
+					"font-size:0.8em;"
+				]
+			}
+		},
 		"BlogPost__title": {
 			"style": [
 				"color: #333;",
@@ -62,13 +72,12 @@
 		"children": [
 			{ "id": "pageLayout", "componentType": "LayoutComponent",
 				"children": [
-					{ "id": "headerLayout", "componentType": "LayoutComponent",
+					{ "id": "headerLayout", "componentType": "RowComponent",
 						"children": [
-							{ "id": "headerText", "componentType": "TextWidget", "props": { "text": "Header Text" } },
-							{ "id": "taglineText", "componentType": "TextWidget", "props": { "text": "Tagline text" } }
+							{ "id": "headerText", "componentType": "HeaderText" }
 						]
 					},
-					{ "id": "contentLayout", "componentType": "LayoutComponent",
+					{ "id": "contentLayout", "componentType": "RowComponent",
 						"children": [
 							{ "id": "myPosts", "componentType": "RecentPosts" },
 							{ "id": "sidebarLayout", "componentType": "LayoutComponent",
