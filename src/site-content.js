@@ -1,4 +1,9 @@
 export default {
+  headerLayout: {
+    styles: [
+      "background: linear-gradient(to top, #b74077 0%, #ea8fb9 100%);",
+    ]
+  },
   headerText: {
     siteTitle: 'Kubrick',
     siteTagline: 'A classic WordPress.com theme'

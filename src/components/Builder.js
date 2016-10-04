@@ -6,7 +6,7 @@ import { buildComponentsFromTheme } from 'src/lib/component-builder';
 class Builder extends Component {
   render() {
     const children = buildComponentsFromTheme( this.props.themeConfig, this.props.componentData );
-    const styles = buildStylesFromTheme( this.props.themeConfig );
+    const styles = buildStylesFromTheme( this.props.themeConfig, this.props.componentData );
     return (
       <div>
         <Styles styles={ styles }/>

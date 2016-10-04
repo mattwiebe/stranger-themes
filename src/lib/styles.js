@@ -35,9 +35,13 @@ function buildStyleBlock( key, style ) {
   return `.${ key }{${ getStyleStringFromStyleData( style ) }}` + hoverStyle + childStyles;
 }
 
-export function buildStylesFromTheme( themeConfig ) {
+export function buildStylesFromTheme( themeConfig, componentData = {} ) {
   const stylesByComponent = themeConfig._styles || {};
   return Object.keys( stylesByComponent )
     .map( key => buildStyleBlock( key, stylesByComponent[ key ] ) )
-    .join( '' );
+    .join( '' ) +
+    Object.keys( componentData )
+      .filter( key => componentData[ key ].styles )
+      .map( key => buildStyleBlock( key, componentData[ key ].styles ) )
+      .join( '' );
 }
