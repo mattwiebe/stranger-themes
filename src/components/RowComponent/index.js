@@ -1,5 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
+import './RowComponent.css';
 
 const RowComponent = ( { children, className, componentClassName } ) => {
   return (

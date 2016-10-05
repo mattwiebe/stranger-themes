@@ -9,10 +9,6 @@
 			"background-color: white;",
 			"padding: 0;"
 		],
-		"RowComponent": [
-			"display: flex;",
-			"justify-content: space-between;"
-		],
 		"contentLayout": [
 			"font-family: 'Lucida Grande',Verdana,Arial,Sans-Serif;",
 			"padding: 0 0 20px 45px;"
