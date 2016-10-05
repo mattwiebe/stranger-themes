@@ -1,6 +1,6 @@
 {
 	"_styles": {
-		"siteLayout": "background-color: #e7e7e7;height: 100vh;",
+		"siteLayout": "background-color: #e7e7e7;height: 100%;",
 		"pageLayout": [
 			"max-width: 760px;",
 			"margin: auto;",
@@ -14,8 +14,7 @@
 			"padding: 0 0 20px 45px;"
 		],
 		"myPosts": [
-			"width: 450px;",
-			"margin: 1.9em 0 0 0;"
+			"width: 450px;"
 		],
 		"headerLayout": [
 			"margin: 10px 10px 0 10px;",
@@ -42,6 +41,11 @@
 					"font-size:0.8em;"
 				]
 			}
+		},
+		"BlogPost": {
+			"style": [
+				"margin: 30px 0 0;"
+			]
 		},
 		"BlogPost__title": {
 			"style": [
