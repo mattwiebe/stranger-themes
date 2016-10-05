@@ -63,7 +63,16 @@
 			"background-color: #f9f9f9;",
 			"padding: 1.2em;"
 		],
-		"SearchWidget": "text-align: center;"
+		"SearchWidget": [
+			"text-align: center;",
+			"margin-bottom: 15px;"
+		],
+		"MenuWidget": {
+			"style": "color: inherit;",
+			"children": {
+				"MenuWidget__link a": "text-decoration: none;"
+			}
+		}
 	},
 	"_root": { "id": "siteLayout", "componentType": "LayoutComponent",
 		"children": [
@@ -79,7 +88,10 @@
 							{ "id": "myPosts", "componentType": "RecentPosts" },
 							{ "id": "sidebarLayout", "componentType": "LayoutComponent",
 								"children": [
-									{ "id": "sidebarSearch", "componentType": "SearchWidget" }
+									{ "id": "sidebarSearch", "componentType": "SearchWidget" },
+									{ "id": "sidebarMenu", "componentType": "MenuWidget", "props": { "title": "Pages", "links": [
+										{ "text": "About", "url" : "/" }
+									] } }
 								]
 							}
 						]

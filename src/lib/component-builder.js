@@ -1,5 +1,6 @@
 import React from 'react';
 import TextWidget from 'src/components/TextWidget';
+import MenuWidget from 'src/components/MenuWidget';
 import SearchWidget from 'src/components/SearchWidget';
 import HeaderText from 'src/components/HeaderText';
 import BlogPost from 'src/components/BlogPost';
@@ -9,6 +10,7 @@ import RowComponent from 'src/components/RowComponent';
 
 const componentMap = {
   'TextWidget': TextWidget,
+  'MenuWidget': MenuWidget,
   'SearchWidget': SearchWidget,
   'HeaderText': HeaderText,
   'BlogPost': BlogPost,
