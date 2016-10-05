@@ -76,6 +76,18 @@
 			"children": {
 				"MenuWidget__link a": "text-decoration: none;"
 			}
+		},
+		"FooterText": {
+			"style": [
+				"font-size: 0.65em;",
+				"text-align: center;",
+				"flex: 1;",
+				"text-decoration: none;",
+				"padding: 20px 0;"
+			],
+			"children": {
+				"link, a": "text-decoration: none;"
+			}
 		}
 	},
 	"_root": { "id": "siteLayout", "componentType": "LayoutComponent",
@@ -98,6 +110,11 @@
 									] } }
 								]
 							}
+						]
+					},
+					{ "id": "footerLayout", "componentType": "RowComponent",
+						"children": [
+							{ "id": "footerText", "componentType": "FooterText" }
 						]
 					}
 				]

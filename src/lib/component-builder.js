@@ -3,6 +3,7 @@ import TextWidget from 'src/components/TextWidget';
 import MenuWidget from 'src/components/MenuWidget';
 import SearchWidget from 'src/components/SearchWidget';
 import HeaderText from 'src/components/HeaderText';
+import FooterText from 'src/components/FooterText';
 import BlogPost from 'src/components/BlogPost';
 import RecentPosts from 'src/components/RecentPosts';
 import LayoutComponent from 'src/components/LayoutComponent';
@@ -13,6 +14,7 @@ const componentMap = {
   'MenuWidget': MenuWidget,
   'SearchWidget': SearchWidget,
   'HeaderText': HeaderText,
+  'FooterText': FooterText,
   'BlogPost': BlogPost,
   'RecentPosts': RecentPosts,
   'LayoutComponent': LayoutComponent,
