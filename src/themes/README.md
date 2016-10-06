@@ -46,7 +46,13 @@ Here is a slightly more realistic example of a theme for a blog (still without a
 
 ## Page Layouts
 
-**TODO**
+A theme can also contain an optional set of page layouts. These are component objects just like pages, but they can be used to wrap around pages when the page is constructed. Essentially this allows re-using certain components in multiple pages.
+
+Within a page layout there must be a component-like object that has only one property: `layoutContent`. It doesn't matter what the value of that property is. The page component of the current page will be injected in place of that object.
+
+Each page can decide what page layout to use by specifying the key `layoutId`.
+
+**TODO** Give example of a page layout
 
 ## Components
 
