@@ -37,9 +37,32 @@ function buildComponentFromConfig( componentConfig, componentData ) {
   return <FoundComponent key={ id } {...componentProps}>{ childComponents }</FoundComponent>;
 }
 
-export function buildComponentsFromTheme( themeConfig, componentData ) {
-  if ( ! themeConfig._root ) {
-    return <p>themeConfig must contain a `_root` component!</p>
+function injectContentIntoLayout( content, layout ) {
+  if ( ! layout.children ) {
+    return layout;
   }
-  return buildComponentFromConfig( themeConfig._root, componentData );
+  const children = layout.children.map( child => {
+    if ( child.layoutContent ) {
+      return content;
+    }
+    return injectContentIntoLayout( content, child );
+  } );
+  return Object.assign( {}, layout, { children } );
+}
+
+function getComponentConfigWithLayout( themeConfig, pageKey ) {
+  if ( ! themeConfig.pages || ! themeConfig.pages[ pageKey ] ) {
+    throw new Error( `themeConfig must contain pages.${ pageKey }` );
+  }
+  if ( themeConfig.layouts && themeConfig.layouts[ pageKey ] ) {
+    return injectContentIntoLayout( themeConfig.pages[ pageKey ], themeConfig.layouts[ pageKey ] );
+  }
+  return themeConfig.pages[ pageKey ];
+}
+
+export function buildComponentsFromTheme( themeConfig, componentData ) {
+  if ( ! themeConfig.pages || ! themeConfig.pages.home ) {
+    return <p>themeConfig must contain a `pages.home` component!</p>
+  }
+  return buildComponentFromConfig( getComponentConfigWithLayout( themeConfig, 'home' ), componentData );
 }
