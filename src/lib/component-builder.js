@@ -54,10 +54,11 @@ function getComponentConfigWithLayout( themeConfig, pageKey ) {
   if ( ! themeConfig.pages || ! themeConfig.pages[ pageKey ] ) {
     throw new Error( `themeConfig must contain pages.${ pageKey }` );
   }
-  if ( themeConfig.layouts && themeConfig.layouts[ pageKey ] ) {
-    return injectContentIntoLayout( themeConfig.pages[ pageKey ], themeConfig.layouts[ pageKey ] );
+  const page = themeConfig.pages[ pageKey ];
+  if ( page.layoutId && themeConfig.layouts && themeConfig.layouts[ page.layoutId ] ) {
+    return injectContentIntoLayout( page, themeConfig.layouts[ page.layoutId ] );
   }
-  return themeConfig.pages[ pageKey ];
+  return page;
 }
 
 export function buildComponentsFromTheme( themeConfig, componentData ) {

@@ -104,7 +104,7 @@
 		] }
 	},
 	"pages": {
-		"home": { "id": "contentLayout", "componentType": "RowComponent", "children": [
+		"home": { "layoutId": "home", "id": "contentLayout", "componentType": "RowComponent", "children": [
 			{ "id": "myPosts", "componentType": "RecentPosts" },
 			{ "id": "sidebarLayout", "componentType": "LayoutComponent", "children": [
 				{ "id": "sidebarSearch", "componentType": "SearchWidget" },
