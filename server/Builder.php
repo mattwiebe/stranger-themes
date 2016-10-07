@@ -7,8 +7,8 @@ class Component {
 		$this->children = $children;
 	}
 
-	protected function getProp( $key ) {
-		return isset( $this->props[ $key ] ) ? $this->props[ $key ] : null;
+	protected function getProp( $key, $default = null ) {
+		return isset( $this->props[ $key ] ) ? $this->props[ $key ] : $default;
 	}
 
 	protected function getClassName( $className ) {
@@ -31,10 +31,7 @@ class Component {
 
 class TextWidget extends Component {
 	public function render() {
-		$text = $this->getProp( 'text' );
-		if ( ! isset( $text ) ) {
-			$text = 'This text has not been set';
-		}
+		$text = $this->getProp( 'text', 'This text has not been set' );
 		return "<div class='" . $this->getClassName( 'TextWidget' ) . "'>{$text}</div>";
 	}
 }
@@ -51,9 +48,31 @@ class RowComponent extends Component {
 	}
 }
 
+class BlogPost extends Component {
+	public function render() {
+		$link = $this->getProp( 'link' );
+		$link_text = $this->getProp( 'link_text', 'No title' );
+		$date = $this->getProp( 'date', 'No date' );
+		$author = $this->getProp( 'author', 'No author' );
+		$content = $this->getProp( 'content', 'No content' );
+		return "<div class='" . $this->getClassName( 'BlogPost' ) . "'>
+			<a className='BlogPost__title' href='$link'>$link_text</a>
+			<div className='BlogPost__dateAndAuthor'>$date by $author</div>
+			<div className='BlogPost__content'>$content</div>
+</div>";
+	}
+}
+
 class RecentPosts extends Component {
 	public function render() {
-		return "<div class='" . $this->getClassName( 'RecentPosts' ) . "'>" . $this->renderChildren() . "</div>";
+		$posts = $this->getProp( 'posts', [] );
+		if ( count( $posts ) < 1 ) {
+			return "<p>No posts</p>";
+		}
+		$render_blog_post = function( $post ) {
+			return ( new BlogPost( $post ) )->render();
+		};
+		return "<div class='" . $this->getClassName( 'RecentPosts' ) . "'>" . implode( '', array_map( $render_blog_post, $posts ) ) . "</div>";
 	}
 }
 
@@ -78,6 +97,7 @@ class Builder {
 			'LayoutComponent',
 			'RowComponent',
 			'RecentPosts',
+			'BlogPost',
 		];
 		return in_array( $id, $components ) ? 'Prometheus\\' . $id : 'Prometheus\\NotFoundComponent';
 	}
