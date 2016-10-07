@@ -37,33 +37,23 @@ function buildComponentFromConfig( componentConfig, componentData ) {
   return <FoundComponent key={ id } {...componentProps}>{ childComponents }</FoundComponent>;
 }
 
-function injectContentIntoLayout( content, layout ) {
-  if ( ! layout.children ) {
-    return layout;
-  }
-  const children = layout.children.map( child => {
-    if ( child.layoutContent ) {
-      return content;
+function expandConfigPartials( componentConfig, partials ) {
+  if ( componentConfig.partial ) {
+    if ( partials[ componentConfig.partial ] ) {
+      return partials[ componentConfig.partial ];
     }
-    return injectContentIntoLayout( content, child );
-  } );
-  return Object.assign( {}, layout, { children } );
-}
-
-function getComponentConfigWithLayout( themeConfig, pageKey ) {
-  if ( ! themeConfig.pages || ! themeConfig.pages[ pageKey ] ) {
-    throw new Error( `themeConfig must contain pages.${ pageKey }` );
+    throw new Error( `No partial found matching ${ componentConfig.partial }` );
   }
-  const page = themeConfig.pages[ pageKey ];
-  if ( page.layoutId && themeConfig.layouts && themeConfig.layouts[ page.layoutId ] ) {
-    return injectContentIntoLayout( page, themeConfig.layouts[ page.layoutId ] );
+  if ( componentConfig.children ) {
+    const children = componentConfig.children.map( child => expandConfigPartials( child, partials ) );
+    return Object.assign( {}, componentConfig, { children } );
   }
-  return page;
+  return componentConfig;
 }
 
 export function buildComponentsFromTheme( themeConfig, componentData ) {
   if ( ! themeConfig.pages || ! themeConfig.pages.home ) {
     return <p>themeConfig must contain a `pages.home` component!</p>
   }
-  return buildComponentFromConfig( getComponentConfigWithLayout( themeConfig, 'home' ), componentData );
+  return buildComponentFromConfig( expandConfigPartials( themeConfig.pages.home, themeConfig.partials || {} ), componentData );
 }

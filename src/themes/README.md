@@ -44,16 +44,6 @@ Here is a slightly more realistic example of a theme for a blog (still without a
 }
 ```
 
-## Page Layouts
-
-A theme can also contain an optional set of page layouts. These are component objects just like pages, but they can be used to wrap around pages when the page is constructed. Essentially this allows re-using certain components in multiple pages.
-
-Within a page layout there must be a component-like object that has only one property: `layoutContent`. It doesn't matter what the value of that property is. The page component of the current page will be injected in place of that object.
-
-Each page can decide what page layout to use by specifying the key `layoutId`.
-
-**TODO** Give example of a page layout
-
 ## Components
 
 There are two main categories of components: **container** components and **content** components. Container components generally have few or no visual elements but serve to lay out other components. Content components display some content. Both are designed to be customized by providing props (content and settings).
@@ -76,6 +66,34 @@ Here is a TextWidget that also sets some default text for the component by passi
 
 ```json
 { "id": "helloWorld", "componentType": "TextWidget", "props": { "text": "hello world" } }
+```
+
+## Partials (Shared Components)
+
+A theme can also contain components which are shared between pages. These components are called "partials" and are defined in a separate object within the theme called `partials`.
+
+To include a partial within a page, create an object with the key `partial` and the value set to the key of the partial. That object will be replaced with the component from the partials object.
+
+For example, here is a `header` partial used in a page:
+
+```json
+{
+	"partials": {
+		"header": { "id": "headerLayout", "componentType": "RowComponent", "children": [
+			{ "id": "headerText", "componentType": "HeaderText" }
+		] },
+	},
+	"pages": {
+		"home": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
+			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
+				{ "partial": "header" },
+				{ "id": "contentLayout", "componentType": "RowComponent", "children": [
+					{ "id": "myPosts", "componentType": "RecentPosts" }
+				] }
+			] }
+		] }
+	}
+}
 ```
 
 ## Styles

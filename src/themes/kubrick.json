@@ -90,27 +90,29 @@
 			}
 		}
 	},
-	"layouts": {
-		"home": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
-			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
-				{ "id": "headerLayout", "componentType": "RowComponent", "children": [
-					{ "id": "headerText", "componentType": "HeaderText" }
-				] },
-				{ "layoutContent": true },
-				{ "id": "footerLayout", "componentType": "RowComponent", "children": [
-					{ "id": "footerText", "componentType": "FooterText" }
-				] }
-			] }
+	"partials": {
+		"header": { "id": "headerLayout", "componentType": "RowComponent", "children": [
+			{ "id": "headerText", "componentType": "HeaderText" }
+		] },
+		"sidebar": { "id": "sidebarLayout", "componentType": "LayoutComponent", "children": [
+			{ "id": "sidebarSearch", "componentType": "SearchWidget" },
+			{ "id": "sidebarMenu", "componentType": "MenuWidget", "props": { "title": "Pages", "links": [
+				{ "text": "About", "url" : "/" }
+			] } }
+		] },
+		"footer": { "id": "footerLayout", "componentType": "RowComponent", "children": [
+			{ "id": "footerText", "componentType": "FooterText" }
 		] }
 	},
 	"pages": {
-		"home": { "layoutId": "home", "id": "contentLayout", "componentType": "RowComponent", "children": [
-			{ "id": "myPosts", "componentType": "RecentPosts" },
-			{ "id": "sidebarLayout", "componentType": "LayoutComponent", "children": [
-				{ "id": "sidebarSearch", "componentType": "SearchWidget" },
-				{ "id": "sidebarMenu", "componentType": "MenuWidget", "props": { "title": "Pages", "links": [
-					{ "text": "About", "url" : "/" }
-				] } }
+		"home": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
+			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
+				{ "partial": "header" },
+				{ "id": "contentLayout", "componentType": "RowComponent", "children": [
+					{ "id": "myPosts", "componentType": "RecentPosts" },
+					{ "partial": "sidebar" }
+				] },
+				{ "partial": "footer" }
 			] }
 		] }
 	}
