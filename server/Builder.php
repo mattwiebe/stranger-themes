@@ -11,6 +11,13 @@ class Component {
 		return isset( $this->props[ $key ] ) ? $this->props[ $key ] : null;
 	}
 
+	protected function getClassName( $className ) {
+		return implode( ' ', [
+			$className,
+			$this->getProp( 'componentId' )
+		] );
+	}
+
 	public function renderChildren() {
 		return implode( ' ', array_map( function( $child ) {
 			return $child->render();
@@ -28,19 +35,31 @@ class TextWidget extends Component {
 		if ( ! isset( $text ) ) {
 			$text = 'This text has not been set';
 		}
-		return "<div>{$text}</div>";
+		return "<div class='" . $this->getClassName( 'TextWidget' ) . "'>{$text}</div>";
 	}
 }
 
 class LayoutComponent extends Component {
 	public function render() {
-		return "<div>" . $this->renderChildren() . "</div>";
+		return "<div class='" . $this->getClassName( 'LayoutComponent' ) . "'>" . $this->renderChildren() . "</div>";
+	}
+}
+
+class RowComponent extends Component {
+	public function render() {
+		return "<div class='" . $this->getClassName( 'RowComponent' ) . "'>" . $this->renderChildren() . "</div>";
+	}
+}
+
+class RecentPosts extends Component {
+	public function render() {
+		return "<div class='" . $this->getClassName( 'RecentPosts' ) . "'>" . $this->renderChildren() . "</div>";
 	}
 }
 
 class NotFoundComponent extends Component {
 	public function render() {
-		return "That component could not be found.";
+		return "Could not find component '" . $this->getProp( 'componentId' ) . "'";
 	}
 }
 
@@ -57,40 +76,34 @@ class Builder {
 		$components = [
 			'TextWidget',
 			'LayoutComponent',
+			'RowComponent',
+			'RecentPosts',
 		];
 		return in_array( $id, $components ) ? 'Prometheus\\' . $id : 'Prometheus\\NotFoundComponent';
 	}
 
 	private function buildComponentFromConfig( $componentConfig, $componentData ) {
+		if ( ! isset( $componentConfig['componentType'] ) ) {
+			return $this->createElement( 'Prometheus\\NotFoundComponent', [ 'componentId' => 'unknown' ] );
+		}
 		$foundComponent = $this->getComponentById( $componentConfig['componentType'] );
 		$childComponents = isset( $componentConfig['children'] ) ? array_map( function( $child ) use ( &$componentData ) {
 			return $this->buildComponentFromConfig( $child, $componentData );
 		}, $componentConfig['children'] ) : [];
 		$props = isset( $componentConfig['props'] ) ? $componentConfig['props'] : [];
 		$data = isset( $componentData[ $componentConfig['id'] ] ) ? $componentData[ $componentConfig['id'] ] : [];
-		$componentProps = array_merge( $props, $data );
+		$componentProps = array_merge( $props, $data, [ 'componentId' => $componentConfig['id'] ] );
 		return $this->createElement( $foundComponent, $componentProps, $childComponents );
 	}
 
 	private function buildComponentsFromTheme( $themeConfig, $componentData ) {
-		if ( ! isset( $themeConfig['_root'] ) ) {
-			throw new \Exception( "themeConfig must contain a `_root` component!" );
+		if ( ! isset( $themeConfig['pages']['home'] ) ) {
+			throw new \Exception( "themeConfig must contain a `pages.home` component!" );
 		}
-		return $this->buildComponentFromConfig( $themeConfig['_root'], $componentData );
+		return $this->buildComponentFromConfig( $themeConfig['pages']['home'], $componentData );
 	}
 
-	public function render() {
-		$themeConfig = [
-			'_root' => [
-				'id' => 'layout',
-				'componentType' => 'LayoutComponent',
-				'children' => [
-					[ 'id' => 'test1', 'componentType' => 'TextWidget' ],
-					[ 'id' => 'test2', 'componentType' => 'TextWidget', 'props' => [ 'text' => 'This text widget got its data from the theme.' ] ],
-					[ 'id' => 'test3', 'componentType' => 'TextWidget' ],
-				]
-			]
-		];
+	public function render( $themeConfig ) {
 		$this->renderElement( $this->buildComponentsFromTheme( $themeConfig, [] ) );
 	}
 }
