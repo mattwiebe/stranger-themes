@@ -29,6 +29,17 @@ class Component {
 	}
 }
 
+class HeaderText extends Component {
+	public function render() {
+		$site_title = $this->getProp( 'siteTitle', 'My Website' );
+		$site_tagline = $this->getProp( 'siteTagline', 'My home on the web' );
+		return "<div class='" . $this->getClassName( 'HeaderText' ) . "'>
+      <h1 class='HeaderText__title'>$site_title</h1>
+      <div class='HeaderText__tagline'>$site_tagline</div>
+</div>";
+	}
+}
+
 class TextWidget extends Component {
 	public function render() {
 		$text = $this->getProp( 'text', 'This text has not been set' );
@@ -36,9 +47,43 @@ class TextWidget extends Component {
 	}
 }
 
+class SearchWidget extends Component {
+	public function render() {
+		return "<div class='" . $this->getClassName( 'SearchWidget' ) . "'>
+		<input class='SearchWidget__input' placeholder='search this site'/>
+</div>";
+	}
+}
+
+class FooterText extends Component {
+	public function render() {
+		$text = $this->getProp( 'text', '<a href="/">Create a free website or blog at WordPress.com.</a>' );
+		return "<div class='" . $this->getClassName( 'FooterText' ) . "'>{$text}</div>";
+	}
+}
+
 class LayoutComponent extends Component {
 	public function render() {
 		return "<div class='" . $this->getClassName( 'LayoutComponent' ) . "'>" . $this->renderChildren() . "</div>";
+	}
+}
+
+class MenuWidget extends Component {
+	public function render() {
+		$title = $this->getProp( 'title' );
+		$title_area = isset( $title ) ? "<h2 class='MenuWidget__title'>$title</h2>" : '';
+		$links = $this->getProp( 'links', [] );
+		$links_area = implode( '', array_map( function( $link ) {
+			$url = $link['url'];
+			$text = $link['text'];
+			return "<li class='MenuWidget__link'><a href=$url>$text</a></li>";
+		}, $links ) );
+		return "<div class='" . $this->getClassName( 'MenuWidget' ) . "'>
+		$title_area
+		<ul>
+			$links_area
+		</ul>
+		</div>";
 	}
 }
 
@@ -56,9 +101,9 @@ class BlogPost extends Component {
 		$author = $this->getProp( 'author', 'No author' );
 		$content = $this->getProp( 'content', 'No content' );
 		return "<div class='" . $this->getClassName( 'BlogPost' ) . "'>
-			<a className='BlogPost__title' href='$link'>$link_text</a>
-			<div className='BlogPost__dateAndAuthor'>$date by $author</div>
-			<div className='BlogPost__content'>$content</div>
+			<a class='BlogPost__title' href='$link'>$link_text</a>
+			<div class='BlogPost__dateAndAuthor'>$date by $author</div>
+			<div class='BlogPost__content'>$content</div>
 </div>";
 	}
 }
@@ -94,6 +139,10 @@ class Builder {
 	private function getComponentById( $id ) {
 		$components = [
 			'TextWidget',
+			'MenuWidget',
+			'SearchWidget',
+			'FooterText',
+			'HeaderText',
 			'LayoutComponent',
 			'RowComponent',
 			'RecentPosts',
@@ -104,7 +153,8 @@ class Builder {
 
 	private function buildComponentFromConfig( $componentConfig, $componentData ) {
 		if ( ! isset( $componentConfig['componentType'] ) ) {
-			return $this->createElement( 'Prometheus\\NotFoundComponent', [ 'componentId' => 'unknown' ] );
+			$name = isset( $componentConfig['id'] ) ? $componentConfig['id'] : json_encode( $componentConfig );
+			return $this->createElement( 'Prometheus\\NotFoundComponent', [ 'componentId' => $name ] );
 		}
 		$foundComponent = $this->getComponentById( $componentConfig['componentType'] );
 		$childComponents = isset( $componentConfig['children'] ) ? array_map( function( $child ) use ( &$componentData ) {
@@ -116,11 +166,31 @@ class Builder {
 		return $this->createElement( $foundComponent, $componentProps, $childComponents );
 	}
 
+	private function expandConfigPartials( $componentConfig, $partials ) {
+		if ( isset( $componentConfig['partial'] ) ) {
+			$partial_key = $componentConfig['partial'];
+			if ( isset( $partials[ $partial_key ] ) ) {
+				return $partials[ $partial_key ];
+			}
+			throw new \Exception( "No partial found matching " . $componentConfig['partial'] );
+		}
+		if ( isset( $componentConfig['children'] ) ) {
+			$expander = function( $child ) use ( &$partials ) {
+				return $this->expandConfigPartials( $child, $partials );
+			};
+			$children = array_map( $expander, $componentConfig['children'] );
+			$newConfig = array_merge( $componentConfig, [ 'children' => $children ] );
+			return $newConfig;
+		}
+		return $componentConfig;
+	}
+
 	private function buildComponentsFromTheme( $themeConfig, $componentData ) {
 		if ( ! isset( $themeConfig['pages']['home'] ) ) {
 			throw new \Exception( "themeConfig must contain a `pages.home` component!" );
 		}
-		return $this->buildComponentFromConfig( $themeConfig['pages']['home'], $componentData );
+		$partials = isset( $themeConfig['partials'] ) ? $themeConfig['partials'] : [];
+		return $this->buildComponentFromConfig( $this->expandConfigPartials( $themeConfig['pages']['home'], $partials ), $componentData );
 	}
 
 	public function render( $themeConfig ) {
