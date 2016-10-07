@@ -37,9 +37,23 @@ function buildComponentFromConfig( componentConfig, componentData ) {
   return <FoundComponent key={ id } {...componentProps}>{ childComponents }</FoundComponent>;
 }
 
-export function buildComponentsFromTheme( themeConfig, componentData ) {
-  if ( ! themeConfig._root ) {
-    return <p>themeConfig must contain a `_root` component!</p>
+function expandConfigPartials( componentConfig, partials ) {
+  if ( componentConfig.partial ) {
+    if ( partials[ componentConfig.partial ] ) {
+      return partials[ componentConfig.partial ];
+    }
+    throw new Error( `No partial found matching ${ componentConfig.partial }` );
   }
-  return buildComponentFromConfig( themeConfig._root, componentData );
+  if ( componentConfig.children ) {
+    const children = componentConfig.children.map( child => expandConfigPartials( child, partials ) );
+    return Object.assign( {}, componentConfig, { children } );
+  }
+  return componentConfig;
+}
+
+export function buildComponentsFromTheme( themeConfig, componentData ) {
+  if ( ! themeConfig.pages || ! themeConfig.pages.home ) {
+    return <p>themeConfig must contain a `pages.home` component!</p>
+  }
+  return buildComponentFromConfig( expandConfigPartials( themeConfig.pages.home, themeConfig.partials || {} ), componentData );
 }

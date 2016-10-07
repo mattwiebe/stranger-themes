@@ -8,16 +8,16 @@ While the theme is separate from its content and settings (which are created and
 
 A page editor for a site will modify a copy of the site's theme, essentially turning it into a custom theme for that site.
 
-Each theme is a JSON file that contains one object. The only requirement for the theme is that the object has the key `__root`, with the value of a component. That is the component that will be rendered as the home page for the site.
+Each theme is a JSON file that contains one object. The only requirement for the theme is that the object has the key `pages.home`, with the value of a component config. That is the component that will be rendered as the home page for the site.
 
 Here is a very basic example theme that simply has a `TextWidget` displaying the default text of "hello world".
 
 ```json
 {
-	"_root": { "id": "siteLayout", "componentType": "LayoutComponent",
-		"children": [
+	"pages": {
+		"home": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
 			{ "id": "helloWorld", "componentType": "TextWidget", "props": { "text": "hello world" } }
-		]
+		] }
 	}
 }
 ```
@@ -26,28 +26,20 @@ Here is a slightly more realistic example of a theme for a blog (still without a
 
 ```json
 {
-	"_root": { "id": "siteLayout", "componentType": "LayoutComponent",
-		"children": [
-			{ "id": "pageLayout", "componentType": "LayoutComponent",
-				"children": [
-					{ "id": "headerLayout", "componentType": "RowComponent",
-						"children": [
-							{ "id": "headerText", "componentType": "HeaderText" }
-						]
-					},
-					{ "id": "contentLayout", "componentType": "RowComponent",
-						"children": [
-							{ "id": "myPosts", "componentType": "RecentPosts" },
-							{ "id": "sidebarLayout", "componentType": "LayoutComponent",
-								"children": [
-									{ "id": "sidebarSearch", "componentType": "SearchWidget" }
-								]
-							}
-						]
-					}
-				]
-			}
-		]
+	"pages": {
+		"home": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
+			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
+				{ "id": "headerLayout", "componentType": "RowComponent", "children": [
+					{ "id": "headerText", "componentType": "HeaderText" }
+				] },
+					{ "id": "contentLayout", "componentType": "RowComponent", "children": [
+						{ "id": "myPosts", "componentType": "RecentPosts" },
+						{ "id": "sidebarLayout", "componentType": "LayoutComponent", "children": [
+							{ "id": "sidebarSearch", "componentType": "SearchWidget" }
+						] }
+					] }
+			] }
+		] }
 	}
 }
 ```
@@ -76,6 +68,34 @@ Here is a TextWidget that also sets some default text for the component by passi
 { "id": "helloWorld", "componentType": "TextWidget", "props": { "text": "hello world" } }
 ```
 
+## Partials (Shared Components)
+
+A theme can also contain components which are shared between pages. These components are called "partials" and are defined in a separate object within the theme called `partials`.
+
+To include a partial within a page, create an object with the key `partial` and the value set to the key of the partial. That object will be replaced with the component from the partials object.
+
+For example, here is a `header` partial used in a page:
+
+```json
+{
+	"partials": {
+		"header": { "id": "headerLayout", "componentType": "RowComponent", "children": [
+			{ "id": "headerText", "componentType": "HeaderText" }
+		] },
+	},
+	"pages": {
+		"home": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
+			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
+				{ "partial": "header" },
+				{ "id": "contentLayout", "componentType": "RowComponent", "children": [
+					{ "id": "myPosts", "componentType": "RecentPosts" }
+				] }
+			] }
+		] }
+	}
+}
+```
+
 ## Styles
 
-TODO
+**TODO**
