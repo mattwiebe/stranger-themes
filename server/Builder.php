@@ -94,6 +94,3 @@ class Builder {
 		$this->renderElement( $this->buildComponentsFromTheme( $themeConfig, [] ) );
 	}
 }
-
-$builder = new Builder();
-$builder->render();

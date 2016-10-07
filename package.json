@@ -56,7 +56,8 @@
   "scripts": {
     "start": "NODE_PATH=. node scripts/start.js",
     "build": "NODE_PATH=. node scripts/build.js",
-    "test": "NODE_PATH=. node scripts/test.js --env=jsdom"
+    "test": "NODE_PATH=. node scripts/test.js --env=jsdom",
+    "php:start": "php -S localhost:3000 -t server"
   },
   "jest": {
     "moduleFileExtensions": [
