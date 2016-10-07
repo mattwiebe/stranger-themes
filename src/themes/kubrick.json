@@ -1,7 +1,10 @@
 {
-	"_styles": {
-		"siteLayout": "background-color: #e7e7e7;height: 100%;",
-		"pageLayout": [
+	"styles": {
+		".siteLayout": [
+			"background-color: #e7e7e7;",
+			"height: 100%;"
+		],
+		".pageLayout": [
 			"max-width: 760px;",
 			"margin: auto;",
 			"border: 1px solid #959596;",
@@ -9,86 +12,81 @@
 			"background-color: white;",
 			"padding: 0;"
 		],
-		"contentLayout": [
+		".contentLayout": [
 			"font-family: 'Lucida Grande',Verdana,Arial,Sans-Serif;",
 			"padding: 0 0 20px 45px;"
 		],
-		"myPosts": [
+		".myPosts": [
 			"width: 450px;"
 		],
-		"headerLayout": [
+		".headerLayout": [
 			"margin: 10px 10px 0 10px;",
 			"height: 192px;",
 			"text-align: center;",
 			"background: linear-gradient(to top, rgba(64,129,183,1) 0%, rgba(104,171,229,1) 100%);",
 			"border-radius: 10px;"
 		],
-		"headerText": {
-			"style": [
-				"flex: 1;"
-			],
-			"children": {
-				"HeaderText__title": [
-					"color: #fff;",
-					"padding-top: 70px;",
-					"margin: 0;",
-					"font-family: 'Trebuchet MS','Lucida Grande',Verdana,Arial,Sans-Serif;",
-					"font-size: 2.5em;",
-					"font-weight: bold;"
-				],
-				"HeaderText__tagline": [
-					"color: #fff;",
-					"font-size:0.8em;"
-				]
-			}
-		},
-		"BlogPost": {
-			"style": [
-				"margin: 30px 0 0;"
-			]
-		},
-		"BlogPost__title": {
-			"style": [
-				"color: #333;",
-				"font-family: 'Trebuchet MS','Lucida Grande',Verdana,Arial,Sans-Serif;",
-				"font-size: 1.2em;",
-				"font-weight: bold;",
-				"text-decoration: none;"
-			],
-			":hover": "color: #06c;"
-		},
-		"BlogPost__dateAndAuthor": [
+		".headerText": [
+			"flex: 1;"
+		],
+		".HeaderText__title": [
+			"color: #fff;",
+			"padding-top: 70px;",
+			"margin: 0;",
+			"font-family: 'Trebuchet MS','Lucida Grande',Verdana,Arial,Sans-Serif;",
+			"font-size: 2.5em;",
+			"font-weight: bold;"
+		],
+		".HeaderText__tagline": [
+			"color: #fff;",
+			"font-size:0.8em;"
+		],
+		".BlogPost": [
+			"margin: 30px 0 0;"
+		],
+		".BlogPost__title": [
+			"color: #333;",
+			"font-family: 'Trebuchet MS','Lucida Grande',Verdana,Arial,Sans-Serif;",
+			"font-size: 1.2em;",
+			"font-weight: bold;",
+			"text-decoration: none;"
+		],
+		".BlogPost__title:hover": [
+			"color: #06c;"
+		],
+		".BlogPost__dateAndAuthor": [
 			"font-size: 0.68em;",
 			"color: #777"
 		],
-		"BlogPost__content": "margin-top: 10px;font-size: 12px;",
-		"sidebarLayout": [
+		".BlogPost__content": [
+			"margin-top: 10px;",
+			"font-size: 12px;"
+		],
+		".sidebarLayout": [
 			"width: 190px;",
 			"background-color: #f9f9f9;",
 			"padding: 1.2em;"
 		],
-		"SearchWidget": [
+		".SearchWidget": [
 			"text-align: center;",
 			"margin-bottom: 15px;"
 		],
-		"MenuWidget": {
-			"style": "color: inherit;",
-			"children": {
-				"MenuWidget__link a": "text-decoration: none;"
-			}
-		},
-		"FooterText": {
-			"style": [
-				"font-size: 0.65em;",
-				"text-align: center;",
-				"flex: 1;",
-				"text-decoration: none;",
-				"padding: 20px 0;"
-			],
-			"children": {
-				"link, a": "text-decoration: none;"
-			}
-		}
+		".MenuWidget": [
+			"color: inherit;"
+		],
+		".MenuWidget__link a": [
+			"text-decoration: none;"
+		],
+		".FooterText": [
+			"font-size: 0.65em;",
+			"text-align: center;",
+			"flex: 1;",
+			"text-decoration: none;",
+			"padding: 20px 0;"
+		],
+		".FooterText a": [
+			"text-decoration: none;"
+		]
 	},
 	"partials": {
 		"header": { "id": "headerLayout", "componentType": "RowComponent", "children": [
