@@ -54,7 +54,7 @@ Each component in a theme is an object that has at least two properties: `id` an
 
 `id` is a unique identifier string for that instance of the component.
 
-When styles are applied (via either the theme or the content), they are selected by either the `componentType` (to affect all components of that type) or by `id` (to affect just one instance of a component in a page).
+When styles are applied, they are selected by either the `componentType` (to affect all components of that type) or by `id` (to affect just one instance of a component in a page).
 
 Here is a simple TextWidget component:
 
@@ -98,4 +98,86 @@ For example, here is a `header` partial used in a page:
 
 ## Styles
 
-**TODO**
+Let's take that simple TextWidget component from earlier:
+
+```json
+{ "id": "helloWorld", "componentType": "TextWidget" }
+```
+
+That will generate markup something like this:
+
+```html
+<div class="TextWidget helloWorld"></div>
+```
+
+The theme can contain a key called "styles" which refers to an object of styles. Each member of this object is a string containing a CSS style block, keyed by the selector.The style rules themselves can also be an array of strings which will be joined together to generate the styles for that block.
+
+For example, here is a theme config with styles. All of these styles are valid:
+
+```json
+{
+	"styles": {
+		".contentLayout": [
+			"font-family: 'Lucida Grande',Verdana,Arial,Sans-Serif;",
+			"padding: 0 0 20px 45px;"
+		],
+		".siteLayout": [
+			"background-color: #e7e7e7;height: 100%;"
+		],
+		".myPosts": "width: 450px;"
+	},
+	"pages": {}
+}
+```
+
+When making style selectors, it's important to use the CSS cascade as little as possible and try to follow a slightly modified version of [BEM](http://getbem.com/introduction/) syntax.
+
+Here are all the types of styles in the order they are applied.
+
+### Component Type styles
+
+Some components have styles built-in. You cannot change these, but you can override them using the the theme.
+
+**You cannot change these directly!**
+
+### Theme Global styles
+
+If you need to change something globally across a theme, use a global selector in the theme, like this:
+
+```json
+"a": "text-decoration: none;"
+```
+
+**Try to use global styles as little as possible!**
+
+### Theme Component Type styles
+
+Each component, as mentioned above, gets the component type as a className, so you can target that with a selector to affect all instances of that component.
+
+```json
+".BlogPost": "margin: 30px 0 0;"
+```
+
+To target specific parts of a component, use the modified BEM syntax, where two underscores identifies a component element:
+
+```json
+".BlogPost__title": [
+	"color: #333;",
+	"font-family: 'Trebuchet MS','Lucida Grande',Verdana,Arial,Sans-Serif;",
+	"font-size: 1.2em;",
+	"font-weight: bold;",
+	"text-decoration: none;"
+],
+```
+
+**Use this type of style the most!**
+
+### Theme Component Instance styles
+
+Each component instance within a theme layout also has a unique key which is the `id` specified in the component object. That key is added as a className also so you can target that specific instance of a component with a selector.
+
+```json
+".myWidget": "background-color: #e7e7e7;"
+```
+
+**Use this type of style to override the previous styles for a specific component!**
