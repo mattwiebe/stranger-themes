@@ -1,36 +1,6 @@
 <?php
 namespace Prometheus;
 
-require( './Styles.php' );
-
-class Component {
-	public function __construct( $props = [], $children = [] ) {
-		$this->props = $props;
-		$this->children = $children;
-	}
-
-	protected function getProp( $key, $default = null ) {
-		return isset( $this->props[ $key ] ) ? $this->props[ $key ] : $default;
-	}
-
-	protected function getClassName( $className ) {
-		return implode( ' ', [
-			$className,
-			$this->getProp( 'componentId' )
-		] );
-	}
-
-	public function renderChildren() {
-		return implode( ' ', array_map( function( $child ) {
-			return $child->render();
-		}, $this->children ) );
-	}
-
-	public function render() {
-		return '';
-	}
-}
-
 class HeaderText extends Component {
 	public function render() {
 		$site_title = $this->getProp( 'siteTitle', 'My Website' );
@@ -67,31 +37,6 @@ class FooterText extends Component {
 class LayoutComponent extends Component {
 	public function render() {
 		return "<div class='" . $this->getClassName( 'LayoutComponent' ) . "'>" . $this->renderChildren() . "</div>";
-	}
-}
-
-class MenuWidget extends Component {
-	public function render() {
-		$title = $this->getProp( 'title' );
-		$title_area = isset( $title ) ? "<h2 class='MenuWidget__title'>$title</h2>" : '';
-		$links = $this->getProp( 'links', [] );
-		$links_area = implode( '', array_map( function( $link ) {
-			$url = $link['url'];
-			$text = $link['text'];
-			return "<li class='MenuWidget__link'><a href=$url>$text</a></li>";
-		}, $links ) );
-		return "<div class='" . $this->getClassName( 'MenuWidget' ) . "'>
-		$title_area
-		<ul>
-			$links_area
-		</ul>
-		</div>";
-	}
-}
-
-class RowComponent extends Component {
-	public function render() {
-		return "<div class='" . $this->getClassName( 'RowComponent' ) . "'>" . $this->renderChildren() . "</div>";
 	}
 }
 
@@ -139,7 +84,11 @@ class Builder {
 	}
 
 	private function getComponentById( $id ) {
-		$components = [
+		return in_array( $id, $this->getComponents() ) ? 'Prometheus\\' . $id : 'Prometheus\\NotFoundComponent';
+	}
+
+	public function getComponents() {
+		return [
 			'TextWidget',
 			'MenuWidget',
 			'SearchWidget',
@@ -150,7 +99,6 @@ class Builder {
 			'RecentPosts',
 			'BlogPost',
 		];
-		return in_array( $id, $components ) ? 'Prometheus\\' . $id : 'Prometheus\\NotFoundComponent';
 	}
 
 	private function buildComponentFromConfig( $componentConfig, $componentData ) {

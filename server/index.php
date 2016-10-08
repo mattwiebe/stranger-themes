@@ -1,12 +1,19 @@
 <?php
 
+require( './Component.php' );
 require( './Builder.php' );
+require( './Styles.php' );
+require( './components/RowComponent/index.php' );
+require( './components/MenuWidget/index.php' );
 
 $theme = json_decode( file_get_contents( '../src/themes/kubrick.json' ), true );
 
+$builder = new \Prometheus\Builder();
+
 $style = new \Prometheus\Styles();
 $css = $style->buildStylesFromTheme( $theme );
-echo "<style>$css$</style>";
+$component_styles = $style->getComponentStyles( $builder->getComponents() );
+echo "<style class='component-styles'>$component_styles</style>";
+echo "<style class='theme-styles'>$css</style>";
 
-$builder = new \Prometheus\Builder();
 $builder->render( $theme );
