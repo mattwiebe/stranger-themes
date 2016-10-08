@@ -1,6 +1,8 @@
 <?php
 namespace Prometheus;
 
+require( './Styles.php' );
+
 class Component {
 	public function __construct( $props = [], $children = [] ) {
 		$this->props = $props;
