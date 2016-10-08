@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   headerText: {
     siteTitle: 'Kubrick',
     siteTagline: 'A classic WordPress.com theme'

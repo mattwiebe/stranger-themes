@@ -143,7 +143,7 @@ class Builder {
 		return $this->buildComponentFromConfig( $this->expandConfigPartials( $themeConfig['pages']['home'], $partials ), $componentData );
 	}
 
-	public function render( $themeConfig ) {
-		$this->renderElement( $this->buildComponentsFromTheme( $themeConfig, [] ) );
+	public function render( $themeConfig, $componentData = [] ) {
+		$this->renderElement( $this->buildComponentsFromTheme( $themeConfig, $componentData ) );
 	}
 }

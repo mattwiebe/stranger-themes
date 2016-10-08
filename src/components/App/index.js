@@ -3,7 +3,7 @@ import logo from 'src/logo.svg';
 import './App.css';
 import Builder from 'src/components/Builder';
 import themeConfig from 'src/themes/kubrick.json';
-import dataFromServer from 'src/site-content';
+import dataFromServer from 'src/content/kubrick.json';
 
 class App extends Component {
   constructor( props ) {
