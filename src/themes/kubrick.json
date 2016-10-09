@@ -78,7 +78,12 @@
 			"color: inherit;"
 		],
 		".MenuWidget__link a": [
-			"text-decoration: none;"
+			"text-decoration: none;",
+			"font-size: 0.65em;"
+		],
+		".MenuWidget__link::before": [
+			"font-size: 0.65em;",
+			"content: '\00BB \0020';"
 		],
 		".FooterText": [
 			"font-size: 0.65em;",
@@ -93,7 +98,7 @@
 	},
 	"partials": {
 		"header": { "id": "headerLayout", "componentType": "RowComponent", "children": [
-			{ "id": "headerText", "componentType": "HeaderText" }
+			{ "id": "headerText", "componentType": "HeaderText", "props": { "siteTitle": "Kubrick", "siteTagline": "A classic WordPress.com theme" } }
 		] },
 		"sidebar": { "id": "sidebarLayout", "componentType": "LayoutComponent", "children": [
 			{ "id": "sidebarSearch", "componentType": "SearchWidget" },

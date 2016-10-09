@@ -1,0 +1,139 @@
+{
+	"styles": {
+		"body": [
+			"margin: 0;",
+			"padding: 0;",
+			"font-family: 'Noto Serif',serif;"
+		],
+		".siteLayout": [
+			"background-color: #e7e7e7;"
+		],
+		".contentLayout": [
+			"max-width: 1403px;",
+			"margin: auto;",
+			"background-color: white;",
+			"padding: 0;"
+		],
+		".myPosts": [
+			"flex: 1;",
+			"background-color: #f1f1f1;",
+			"padding: 8.3333% 0;"
+		],
+		".headerLayout": [
+			"margin: 10px 10px 0 10px;",
+			"height: 192px;",
+			"text-align: center;",
+			"background: linear-gradient(to top, rgba(64,129,183,1) 0%, rgba(104,171,229,1) 100%);",
+			"border-radius: 10px;"
+		],
+		".HeaderText": [
+			"margin: 20% 0;",
+			"padding: 0 20%;"
+		],
+		".HeaderText__title": [
+			"color: #333;",
+			"margin: 0;",
+			"font-family: 'Noto Sans',sans-serif;",
+			"font-size: 27px;",
+			"line-height: 1.1852;",
+			"font-weight: 700;"
+		],
+		".HeaderText__tagline": [
+			"color: #707070;",
+			"font-family: 'Noto Sans',sans-serif;",
+			"font-size: 16px;",
+			"margin-top: 8px;",
+			"opacity: .7;",
+			"line-height: 1.5;",
+			"font-weight: 400;"
+		],
+		".BlogPost": [
+			"margin: 0 8.3333%;"
+		],
+		".BlogPost__title": [
+			"color: #333;",
+			"font-family: 'Trebuchet MS','Lucida Grande',Verdana,Arial,Sans-Serif;",
+			"font-size: 1.2em;",
+			"font-weight: bold;",
+			"text-decoration: none;"
+		],
+		".BlogPost__title:hover": [
+			"color: #06c;"
+		],
+		".BlogPost__dateAndAuthor": [
+			"font-size: 0.68em;",
+			"color: #777"
+		],
+		".BlogPost__content": [
+			"margin-top: 10px;",
+			"font-size: 12px;"
+		],
+		".sidebarLayout": [
+			"flex: 1;",
+			"width: 29.4118%;",
+			"max-width: 413px;",
+			"padding: 1.2em;"
+		],
+		".SearchWidget": [
+			"text-align: center;",
+			"padding: 0 20%;",
+			"margin: 0 0 20%;",
+			"font-size: 16px;",
+			"line-height: 1.5;",
+			"background-image: -webkit-linear-gradient(rgba(255,255,255,0),rgba(255,255,255,0));",
+			"border: 1px solid rgba(51,51,51,.1);",
+			"color: rgba(51,51,51,.7);"
+		],
+		".MenuWidget": [
+			"color: inherit;",
+			"margin: 0 20% 20%;"
+		],
+		".MenuWidget__link": [
+			"border-top: 1px solid rgba(51,51,51,.1);",
+			"font-size: 16px;"
+		],
+		".MenuWidget__link a": [
+			"text-decoration: none;",
+			"display: block;",
+			"padding: 0.5em 0;"
+		],
+		".FooterText": [
+			"font-size: 0.65em;",
+			"text-align: center;",
+			"flex: 1;",
+			"text-decoration: none;",
+			"padding: 20px 0;"
+		],
+		".FooterText a": [
+			"text-decoration: none;"
+		]
+	},
+	"partials": {
+		"sidebar": { "id": "sidebarLayout", "componentType": "LayoutComponent", "children": [
+			{ "id": "headerText", "componentType": "HeaderText", "props": { "siteTitle": "Twenty Fifteen", "siteTagline": "The WordPress default theme for 2015." } },
+			{ "id": "sidebarMenu", "componentType": "MenuWidget", "props": { "links": [
+				{ "text": "About Twenty Fifteen", "url" : "/" },
+				{ "text": "Readability", "url" : "/" },
+				{ "text": "Image Alignment and Styles", "url" : "/" },
+				{ "text": "HTML Elements", "url" : "/" },
+				{ "text": "A Parent Page", "url" : "/" }
+			] } },
+			{ "id": "sidebarSearch", "componentType": "SearchWidget" }
+		] },
+		"footer": { "id": "footerLayout", "componentType": "RowComponent", "children": [
+			{ "id": "footerText", "componentType": "FooterText" }
+		] }
+	},
+	"pages": {
+		"home": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
+			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
+				{ "id": "contentLayout", "componentType": "RowComponent", "children": [
+					{ "partial": "sidebar" },
+					{ "id": "myPosts", "componentType": "RecentPosts" }
+				] },
+				{ "partial": "footer" }
+			] }
+		] }
+	}
+}
+
