@@ -1,3 +1,4 @@
+import shortid from 'shortid';
 import React from 'react';
 import TextWidget from 'src/components/TextWidget';
 import MenuWidget from 'src/components/MenuWidget';
@@ -5,6 +6,10 @@ import SearchWidget from 'src/components/SearchWidget';
 import HeaderText from 'src/components/HeaderText';
 import FooterText from 'src/components/FooterText';
 import BlogPost from 'src/components/BlogPost';
+import PostBody from 'src/components/PostBody';
+import PostTitle from 'src/components/PostTitle';
+import PostDateAndAuthor from 'src/components/PostDateAndAuthor';
+import PostContent from 'src/components/PostContent';
 import RecentPosts from 'src/components/RecentPosts';
 import LayoutComponent from 'src/components/LayoutComponent';
 import RowComponent from 'src/components/RowComponent';
@@ -16,6 +21,10 @@ const componentMap = {
   'HeaderText': HeaderText,
   'FooterText': FooterText,
   'BlogPost': BlogPost,
+  'PostBody': PostBody,
+  'PostTitle': PostTitle,
+  'PostDateAndAuthor': PostDateAndAuthor,
+  'PostContent': PostContent,
   'RecentPosts': RecentPosts,
   'LayoutComponent': LayoutComponent,
   'RowComponent': RowComponent,
@@ -29,12 +38,32 @@ function getComponentById( componentType ) {
   return componentMap[ componentType ] || getNotFoundComponent( componentType );
 }
 
-function buildComponentFromConfig( componentConfig, componentData ) {
+export function buildComponent( Component, props = {}, children = [] ) {
+  return <Component key={ props.key } {...props}>{ children }</Component>;
+}
+
+export function buildComponentTreeFromConfig( componentConfig ) {
   const { id, componentType, children, props } = componentConfig;
-  const FoundComponent = getComponentById( componentType );
-  const childComponents = children ? children.map( child => buildComponentFromConfig( child, componentData ) ) : null;
-  const componentProps = Object.assign( props || {}, componentData[ id ] || {}, { componentClassName: id } );
-  return <FoundComponent key={ id } {...componentProps}>{ childComponents }</FoundComponent>;
+  const componentId = id || shortid.generate();
+  const Component = getComponentById( componentType );
+  const childComponents = children ? children.map( child => buildComponentTreeFromConfig( child ) ) : null;
+  const componentProps = Object.assign( {}, props || {}, { componentClassName: componentId, key: componentId } );
+  return { Component, componentId, componentProps, childComponents, componentType }
+}
+
+function getContentById( content, componentId, componentType ) {
+  return Object.assign( {}, content[ componentId ] || {}, content[ componentType ] || {} );
+}
+
+export function buildComponentFromTree( tree, content = {} ) {
+  const { Component, componentProps, childComponents, componentId, componentType } = tree;
+  const children = childComponents ? childComponents.map( child => buildComponentFromTree( child, content ) ) : null;
+  const props = Object.assign( {}, componentProps, getContentById( content, componentId, componentType ) );
+  return buildComponent( Component, props, children );
+}
+
+export function buildComponentFromConfig( componentConfig, content = {} ) {
+  return buildComponentFromTree( buildComponentTreeFromConfig( componentConfig ), content );
 }
 
 function expandConfigPartials( componentConfig, partials ) {
@@ -51,9 +80,9 @@ function expandConfigPartials( componentConfig, partials ) {
   return componentConfig;
 }
 
-export function buildComponentsFromTheme( themeConfig, componentData ) {
+export function buildComponentsFromTheme( themeConfig, content ) {
   if ( ! themeConfig.pages || ! themeConfig.pages.home ) {
     return <p>themeConfig must contain a `pages.home` component!</p>
   }
-  return buildComponentFromConfig( expandConfigPartials( themeConfig.pages.home, themeConfig.partials || {} ), componentData );
+  return buildComponentFromConfig( expandConfigPartials( themeConfig.pages.home, themeConfig.partials || {} ), content );
 }

@@ -47,24 +47,24 @@
 			"line-height: 1.5;",
 			"font-weight: 400;"
 		],
-		".BlogPost": [
+		".PostBody": [
 			"margin: 0 8.3333%;"
 		],
-		".BlogPost__title": [
+		".PostTitle": [
 			"color: #333;",
 			"font-family: 'Noto Serif',serif;",
 			"font-size: 39px;",
 			"font-weight: bold;",
 			"text-decoration: none;"
 		],
-		".BlogPost__title:hover": [
+		".PostTitle:hover": [
 			"color: #06c;"
 		],
-		".BlogPost__dateAndAuthor": [
+		".PostDateAndAuthor": [
 			"font-size: 0.68em;",
 			"color: #777"
 		],
-		".BlogPost__content": [
+		".PostContent": [
 			"margin-top: 10px;",
 			"font-family: 'Noto Serif',serif;",
 			"font-size: 19px;"
@@ -81,8 +81,6 @@
 			"margin: 0 0 20%;",
 			"font-size: 16px;",
 			"line-height: 1.5;",
-			"background-image: -webkit-linear-gradient(rgba(255,255,255,0),rgba(255,255,255,0));",
-			"border: 1px solid rgba(51,51,51,.1);",
 			"color: rgba(51,51,51,.7);"
 		],
 		".MenuWidget": [
@@ -130,7 +128,14 @@
 			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
 				{ "id": "contentLayout", "componentType": "RowComponent", "children": [
 					{ "partial": "sidebar" },
-					{ "id": "myPosts", "componentType": "RecentPosts" }
+					{ "id": "myPosts", "componentType": "RecentPosts", "props": {
+						"post": { "componentType": "PostBody", "children": [
+								{ "componentType": "PostTitle" },
+								{ "componentType": "PostDateAndAuthor" },
+								{ "componentType": "PostContent" }
+							] }
+						}
+					}
 				] },
 				{ "partial": "footer" }
 			] }

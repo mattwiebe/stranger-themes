@@ -115,7 +115,15 @@
 			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
 				{ "partial": "header" },
 				{ "id": "contentLayout", "componentType": "RowComponent", "children": [
-					{ "id": "myPosts", "componentType": "RecentPosts" },
+					{ "id": "myPosts", "componentType": "RecentPosts", "props": {
+						"post": [
+							{ "componentType": "RowComponent", "children": [
+								{ "componentType": "PostTitle" },
+								{ "componentType": "PostDateAndAuthor" },
+								{ "componentType": "PostContent" }
+							] }
+						]
+					} },
 					{ "partial": "sidebar" }
 				] },
 				{ "partial": "footer" }
