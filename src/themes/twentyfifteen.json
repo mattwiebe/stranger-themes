@@ -52,8 +52,8 @@
 		],
 		".BlogPost__title": [
 			"color: #333;",
-			"font-family: 'Trebuchet MS','Lucida Grande',Verdana,Arial,Sans-Serif;",
-			"font-size: 1.2em;",
+			"font-family: 'Noto Serif',serif;",
+			"font-size: 39px;",
 			"font-weight: bold;",
 			"text-decoration: none;"
 		],
@@ -66,7 +66,8 @@
 		],
 		".BlogPost__content": [
 			"margin-top: 10px;",
-			"font-size: 12px;"
+			"font-family: 'Noto Serif',serif;",
+			"font-size: 19px;"
 		],
 		".sidebarLayout": [
 			"flex: 1;",
