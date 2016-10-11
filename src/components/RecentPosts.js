@@ -10,7 +10,7 @@ const RecentPosts = ( { posts, post, className, componentClassName } ) => {
   ] };
   return (
     <div className={ classNames( 'RecentPosts', className, componentClassName ) }>
-      { ( posts || [] ).map( postData => buildComponentFromTree( buildComponentTreeFromConfig( post || defaultPostConfig, { childProps: postData } ) ) ) }
+      { ( posts || [] ).map( postData => buildComponentFromTree( buildComponentTreeFromConfig( post || defaultPostConfig, postData ) ) ) }
       { ! posts || posts.length < 1 ? <p>No posts</p> : null }
     </div>
   );

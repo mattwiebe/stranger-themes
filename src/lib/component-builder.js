@@ -40,12 +40,17 @@ export function buildComponent( Component, props = {}, children = [] ) {
   return <Component key={ props.key } {...props}>{ children }</Component>;
 }
 
-export function buildComponentTreeFromConfig( componentConfig, additionalProps = {} ) {
+export function buildComponentTreeFromConfig( componentConfig, childProps = {} ) {
   const { id, componentType, children, props } = componentConfig;
   const componentId = id || shortid.generate();
   const Component = getComponentById( componentType );
-  const childComponents = children ? children.map( child => buildComponentTreeFromConfig( child ) ) : null;
-  const componentProps = Object.assign( {}, props || {}, { childProps: {} }, { componentClassName: componentId, key: componentId }, additionalProps );
+  const childComponents = children ? children.map( child => buildComponentTreeFromConfig( child, childProps ) ) : null;
+  const componentProps = Object.assign(
+    {},
+    props || {},
+    { childProps },
+    { componentClassName: componentId, key: componentId }
+  );
   return { Component, componentId, componentProps, childComponents, componentType }
 }
 
