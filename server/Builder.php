@@ -43,14 +43,14 @@ class LayoutComponent extends Component {
 class BlogPost extends Component {
 	public function render() {
 		$link = $this->getProp( 'link' );
-		$link_text = $this->getProp( 'link_text', 'No title' );
+		$link_text = $this->getProp( 'title', 'No title' );
 		$date = $this->getProp( 'date', 'No date' );
 		$author = $this->getProp( 'author', 'No author' );
 		$content = $this->getProp( 'content', 'No content' );
-		return "<div class='" . $this->getClassName( 'BlogPost' ) . "'>
-			<a class='BlogPost__title' href='$link'>$link_text</a>
-			<div class='BlogPost__dateAndAuthor'>$date by $author</div>
-			<div class='BlogPost__content'>$content</div>
+		return "<div class='" . $this->getClassName( 'PostBody' ) . "'>
+			<a class='PostTitle' href='$link'>$link_text</a>
+			<div class='PostDateAndAuthor'>$date by $author</div>
+			<div class='PostContent'>$content</div>
 </div>";
 	}
 }
