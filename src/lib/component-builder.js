@@ -54,6 +54,16 @@ export function buildComponentTreeFromConfig( componentConfig, childProps = {} )
   return { Component, componentId, componentProps, childComponents, componentType }
 }
 
+export function getPropsFromParent( mapPropsToProps ) {
+  return function( Child ) {
+    const ParentProps = ( { childProps } ) => {
+      const newProps = mapPropsToProps( childProps );
+      return <Child {...newProps}/>
+    }
+    return ParentProps;
+  }
+}
+
 function getContentById( content, componentId, componentType ) {
   return Object.assign( {}, content[ componentId ] || {}, content[ componentType ] || {} );
 }

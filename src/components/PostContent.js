@@ -1,5 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
+import { getPropsFromParent } from 'src/lib/component-builder';
 
 function convertNewlines( content ) {
   return content.replace( /\n/g, '<br />' );
@@ -7,8 +8,7 @@ function convertNewlines( content ) {
 
 const PostContentInner = ( { content } ) => <div className="PostContent__content" dangerouslySetInnerHTML={ { __html: convertNewlines( content ) } }/>;
 
-const PostContent = ( { childProps, className, componentClassName } ) => {
-  const { content } = childProps;
+const PostContent = ( { content, className, componentClassName } ) => {
   return (
     <div className={ classNames( 'PostContent', className, componentClassName ) }>
       <PostContentInner content={ content || 'No content' }/>
@@ -16,6 +16,5 @@ const PostContent = ( { childProps, className, componentClassName } ) => {
   );
 };
 
-export default PostContent;
-
-
+const mapProps = ( { content } ) => ( { content } );
+export default getPropsFromParent( mapProps )( PostContent );
