@@ -96,6 +96,52 @@ For example, here is a `header` partial used in a page:
 }
 ```
 
+## Components as props
+
+When rendering a component like `RecentPosts` we need to iterate over a data set and render a React component for each data element.
+
+To define what React component is rendered, we need to pass that component as a prop to `RecentPosts`. But we're not passing the created component, we're just passing the component *type*.
+
+Then, when rendered, RecentPosts must iterate over its data, *create an instance of the passed component type*, and render that component, passing it the data element as props.
+
+This is normal React practice, but the difference here is that the component we're passing around is not a React component, it's part of a config. So in addition to the above, we need to transform the config object into a component before creating its instance.
+
+Specifying these components in the theme is just like regular components except they lack an `id` property:
+
+```json
+{ "id": "myPosts", "componentType": "RecentPosts", "props": {
+	"post": { "componentType": "PostBody", "children": [
+		{ "componentType": "PostTitle" },
+		{ "componentType": "PostContent" },
+		{ "componentType": "PostDateAndAuthor" }
+	] }
+} }
+```
+
+In order to build these component type objects into component instances, the `RecentPosts` component must use `buildComponentTreeFromConfig()` and `buildComponentFromTree()`:
+
+```js
+const postData = { "title": "My post" };
+const postType = { "componentType": "PostTitle" };
+const postList = posts.map( postData => buildComponentFromTree( buildComponentTreeFromConfig( postType, postData ) ) );
+```
+
+Secondly, the component may have its own children (that are also JSON objects) to which that component needs to pass its props along once it gets them.
+
+What we do in this case is that the components passed to `RecentPosts` are aware that they will need certain parameters and they can request them at their leisure when instantiated. This is similar to how Redux passes its state tree to all components but they choose what data they want.
+
+In this case, there is a simple layout component called `PostBody` receives an object like `{ title: "My Post", content: "Lorem Ipsum" }` as a special prop called `childProps`. It *automatically* then passes that along to all of its children without needing to do anything. Only components which are interested in the data in those prop need to even be aware it exists.
+
+Child components which are interested in, say, the `title` prop, can use the HOC function `getPropsFromParent()` to extract the props they need:
+
+```js
+const PostTitle = ( { link, title } ) => {
+	//...
+};
+const mapProps = ( { link, title } ) => ( { link, title } );
+export default getPropsFromParent( mapProps )( PostTitle );
+```
+
 ## Styles
 
 Let's take that simple TextWidget component from earlier:
