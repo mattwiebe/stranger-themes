@@ -130,12 +130,11 @@
 					{ "partial": "sidebar" },
 					{ "id": "myPosts", "componentType": "RecentPosts", "props": {
 						"post": { "componentType": "PostBody", "children": [
-								{ "componentType": "PostTitle" },
-								{ "componentType": "PostDateAndAuthor" },
-								{ "componentType": "PostContent" }
-							] }
-						}
-					}
+							{ "componentType": "PostTitle" },
+							{ "componentType": "PostDateAndAuthor" },
+							{ "componentType": "PostContent" }
+						] }
+					} }
 				] },
 				{ "partial": "footer" }
 			] }

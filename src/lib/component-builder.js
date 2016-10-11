@@ -5,7 +5,6 @@ import MenuWidget from 'src/components/MenuWidget';
 import SearchWidget from 'src/components/SearchWidget';
 import HeaderText from 'src/components/HeaderText';
 import FooterText from 'src/components/FooterText';
-import BlogPost from 'src/components/BlogPost';
 import PostBody from 'src/components/PostBody';
 import PostTitle from 'src/components/PostTitle';
 import PostDateAndAuthor from 'src/components/PostDateAndAuthor';
@@ -20,7 +19,6 @@ const componentMap = {
   'SearchWidget': SearchWidget,
   'HeaderText': HeaderText,
   'FooterText': FooterText,
-  'BlogPost': BlogPost,
   'PostBody': PostBody,
   'PostTitle': PostTitle,
   'PostDateAndAuthor': PostDateAndAuthor,
@@ -42,12 +40,12 @@ export function buildComponent( Component, props = {}, children = [] ) {
   return <Component key={ props.key } {...props}>{ children }</Component>;
 }
 
-export function buildComponentTreeFromConfig( componentConfig ) {
+export function buildComponentTreeFromConfig( componentConfig, additionalProps = {} ) {
   const { id, componentType, children, props } = componentConfig;
   const componentId = id || shortid.generate();
   const Component = getComponentById( componentType );
   const childComponents = children ? children.map( child => buildComponentTreeFromConfig( child ) ) : null;
-  const componentProps = Object.assign( {}, props || {}, { componentClassName: componentId, key: componentId } );
+  const componentProps = Object.assign( {}, props || {}, { childProps: {} }, { componentClassName: componentId, key: componentId }, additionalProps );
   return { Component, componentId, componentProps, childComponents, componentType }
 }
 

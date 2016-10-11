@@ -5,9 +5,10 @@ function convertNewlines( content ) {
   return content.replace( /\n/g, '<br />' );
 }
 
-const PostContentInner = ( { content } ) => <div className="BlogPost__content" dangerouslySetInnerHTML={ { __html: convertNewlines( content ) } }/>;
+const PostContentInner = ( { content } ) => <div className="PostContent__content" dangerouslySetInnerHTML={ { __html: convertNewlines( content ) } }/>;
 
-const PostContent = ( { title, content, date, author, link, className, componentClassName } ) => {
+const PostContent = ( { childProps, className, componentClassName } ) => {
+  const { content } = childProps;
   return (
     <div className={ classNames( 'PostContent', className, componentClassName ) }>
       <PostContentInner content={ content || 'No content' }/>
