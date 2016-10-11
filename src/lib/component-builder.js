@@ -36,11 +36,11 @@ function getComponentById( componentType ) {
   return componentMap[ componentType ] || getNotFoundComponent( componentType );
 }
 
-export function buildComponent( Component, props = {}, children = [] ) {
+function buildComponent( Component, props = {}, children = [] ) {
   return <Component key={ props.key } {...props}>{ children }</Component>;
 }
 
-export function buildComponentTreeFromConfig( componentConfig, childProps = {} ) {
+function buildComponentTreeFromConfig( componentConfig, childProps = {} ) {
   const { id, componentType, children, props } = componentConfig;
   const componentId = id || shortid.generate();
   const Component = getComponentById( componentType );
@@ -68,14 +68,18 @@ function getContentById( content, componentId, componentType ) {
   return Object.assign( {}, content[ componentId ] || {}, content[ componentType ] || {} );
 }
 
-export function buildComponentFromTree( tree, content = {} ) {
+function buildComponentFromTree( tree, content = {} ) {
   const { Component, componentProps, childComponents, componentId, componentType } = tree;
   const children = childComponents ? childComponents.map( child => buildComponentFromTree( child, content ) ) : null;
   const props = Object.assign( {}, componentProps, getContentById( content, componentId, componentType ) );
   return buildComponent( Component, props, children );
 }
 
-export function buildComponentFromConfig( componentConfig, content = {} ) {
+export function makeComponentWith( componentConfig, childProps = {} ) {
+  return buildComponentFromTree( buildComponentTreeFromConfig( componentConfig, childProps ) );
+}
+
+function buildComponentFromConfig( componentConfig, content = {} ) {
   return buildComponentFromTree( buildComponentTreeFromConfig( componentConfig ), content );
 }
 

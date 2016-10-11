@@ -118,27 +118,28 @@ Specifying these components in the theme is just like regular components except 
 } }
 ```
 
-In order to build these component type objects into component instances, the `RecentPosts` component must use `buildComponentTreeFromConfig()` and `buildComponentFromTree()`:
+In order to build these component type objects into component instances, the `RecentPosts` component must use `makeComponentWith()`. The function's first argument is a the component type object, and the second argument is the props that that component and all its children should have access to (see below):
 
 ```js
 const postData = { "title": "My post" };
 const postType = { "componentType": "PostTitle" };
-const postList = posts.map( postData => buildComponentFromTree( buildComponentTreeFromConfig( postType, postData ) ) );
+const postList = posts.map( postData => makeComponentWith( postType, postData ) );
 ```
 
-Secondly, the component may have its own children (that are also JSON objects) to which that component needs to pass its props along once it gets them.
+Components created in this way may have their own children (that are also JSON objects).
 
-What we do in this case is that the components passed to `RecentPosts` are aware that they will need certain parameters and they can request them at their leisure when instantiated. This is similar to how Redux passes its state tree to all components but they choose what data they want.
+What we do in this case is that the components passed to `RecentPosts` are aware that they will need certain parameters and they can request them at their leisure when instantiated. This is similar to how Redux silently passes its state tree to all components and they choose what data they want.
 
-In this case, there is a simple layout component called `PostBody` receives an object like `{ title: "My Post", content: "Lorem Ipsum" }` as a special prop called `childProps`. It *automatically* then passes that along to all of its children without needing to do anything. Only components which are interested in the data in those prop need to even be aware it exists.
-
-Child components which are interested in, say, the `title` prop, can use the HOC function `getPropsFromParent()` to extract the props they need:
+Any component created using `makeComponentWith( type, data )` or any descendant of that component will receive that `data` as a special prop which it can access using the Higher-Order-Component function (HOC) `getPropsFromParent()`:
 
 ```js
 const PostTitle = ( { link, title } ) => {
 	//...
 };
-const mapProps = ( { link, title } ) => ( { link, title } );
+
+function mapProps( props ) {
+	return { link: props.link, title: props.title };
+}
 export default getPropsFromParent( mapProps )( PostTitle );
 ```
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
-import { buildComponentFromTree, buildComponentTreeFromConfig } from 'src/lib/component-builder';
+import { makeComponentWith } from 'src/lib/component-builder';
 
 const RecentPosts = ( { posts, post, className, componentClassName } ) => {
   const defaultPostConfig = { "componentType": "PostBody", "children": [
@@ -10,7 +10,7 @@ const RecentPosts = ( { posts, post, className, componentClassName } ) => {
   ] };
   return (
     <div className={ classNames( 'RecentPosts', className, componentClassName ) }>
-      { ( posts || [] ).map( postData => buildComponentFromTree( buildComponentTreeFromConfig( post || defaultPostConfig, postData ) ) ) }
+      { ( posts || [] ).map( postData => makeComponentWith( post || defaultPostConfig, postData ) ) }
       { ! posts || posts.length < 1 ? <p>No posts</p> : null }
     </div>
   );
