@@ -16,8 +16,7 @@
 		],
 		".myPosts": [
 			"flex: 1;",
-			"background-color: #f1f1f1;",
-			"padding: 8.3333% 0;"
+			"background-color: #f1f1f1;"
 		],
 		".headerLayout": [
 			"margin: 10px 10px 0 10px;",
@@ -48,25 +47,36 @@
 			"font-weight: 400;"
 		],
 		".PostBody": [
-			"margin: 0 8.3333%;"
+			"background-color: #fff;",
+			"margin: 0 8.3333%;",
+			"margin-top: 8.3333%;",
+			"padding-top: 8.3333%;"
 		],
-		".PostTitle, .PostTitle a": [
+		".PostTitle": [
 			"color: #333;",
 			"font-family: 'Noto Serif',serif;",
 			"font-size: 39px;",
 			"font-weight: bold;",
+			"padding: 0 10%;",
 			"text-decoration: none;"
 		],
-		".PostTitle:hover": [
+		".PostTitle a": [
+			"color: #333;",
+			"text-decoration: none;"
+		],
+		".PostTitle a:hover": [
 			"color: #06c;"
 		],
 		".PostDateAndAuthor": [
-			"font-size: 0.68em;",
-			"color: #777"
+			"font-size: 16px;",
+			"color: #777;",
+			"background-color: #f7f7f7;",
+			"padding: 5% 10%;"
 		],
 		".PostContent": [
 			"margin-top: 10px;",
 			"font-family: 'Noto Serif',serif;",
+			"padding: 0 10% 10%;",
 			"font-size: 19px;"
 		],
 		".sidebarLayout": [
@@ -78,10 +88,15 @@
 		".SearchWidget": [
 			"text-align: center;",
 			"padding: 0 20%;",
-			"margin: 0 0 20%;",
+			"margin: 0 0 20%;"
+		],
+		".SearchWidget input": [
 			"font-size: 16px;",
-			"line-height: 1.5;",
-			"color: rgba(51,51,51,.7);"
+			"color: rgba(51,51,51,.7);",
+			"border: 1px solid rgba(51,51,51,.1);",
+			"padding: .5em;",
+			"background-color: #f7f7f7;",
+			"width: 100%"
 		],
 		".MenuWidget": [
 			"color: #707070;",
@@ -118,7 +133,7 @@
 				{ "text": "HTML Elements", "url" : "/" },
 				{ "text": "A Parent Page", "url" : "/" }
 			] } },
-			{ "id": "sidebarSearch", "componentType": "SearchWidget" }
+			{ "id": "sidebarSearch", "componentType": "SearchWidget", "props": { "placeholder": "Search..." } }
 		] },
 		"footer": { "id": "footerLayout", "componentType": "RowComponent", "children": [
 			{ "id": "footerText", "componentType": "FooterText" }
@@ -132,8 +147,8 @@
 					{ "id": "myPosts", "componentType": "RecentPosts", "props": {
 						"post": { "componentType": "PostBody", "children": [
 							{ "componentType": "PostTitle" },
-							{ "componentType": "PostDateAndAuthor" },
-							{ "componentType": "PostContent" }
+							{ "componentType": "PostContent" },
+							{ "componentType": "PostDateAndAuthor" }
 						] }
 					} }
 				] },
