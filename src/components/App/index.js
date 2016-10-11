@@ -2,18 +2,25 @@ import React, { Component } from 'react';
 import logo from 'src/logo.svg';
 import './App.css';
 import Builder from 'src/components/Builder';
-import themeConfig from 'src/themes/twentyfifteen.json';
+import kubrick from 'src/themes/kubrick.json';
+import twentyfifteen from 'src/themes/twentyfifteen.json';
 import dataFromServer from 'src/content/kubrick.json';
 
 class App extends Component {
   constructor( props ) {
     super( props );
-    this.state = {};
+    this.state = { themeConfig: kubrick };
     this.fetchDataFromServer = this.fetchDataFromServer.bind( this );
+    this.switchToTwentyfifteen = () => this.switchToTheme(  twentyfifteen );
+    this.switchToKubrick = () => this.switchToTheme( kubrick );
   }
 
   fetchDataFromServer() {
     this.setState( { dataFromServer } );
+  }
+
+  switchToTheme( themeConfig ) {
+    this.setState( { themeConfig } );
   }
 
   componentDidMount() {
@@ -27,9 +34,11 @@ class App extends Component {
           <img src={logo} className="App-logo" alt="logo" />
           <h2>Welcome to Prometheus</h2>
           { this.state.dataFromServer ? <span/> : <button onClick={ this.fetchDataFromServer }>Click to load component data</button> }
+          <button onClick={ this.switchToTwentyfifteen }>Twentyfifteen</button>
+          <button onClick={ this.switchToKubrick }>Kubrick</button>
         </div>
         <div className="App-intro">
-          <Builder themeConfig={ themeConfig } componentData={ this.state.dataFromServer || {} } />
+          <Builder themeConfig={ this.state.themeConfig } componentData={ this.state.dataFromServer || {} } />
         </div>
       </div>
     );
