@@ -40,21 +40,6 @@ class LayoutComponent extends Component {
 	}
 }
 
-class BlogPost extends Component {
-	public function render() {
-		$link = $this->getProp( 'link' );
-		$link_text = $this->getProp( 'title', 'No title' );
-		$date = $this->getProp( 'date', 'No date' );
-		$author = $this->getProp( 'author', 'No author' );
-		$content = $this->getProp( 'content', 'No content' );
-		return "<div class='" . $this->getClassName( 'PostBody' ) . "'>
-			<a class='PostTitle' href='$link'>$link_text</a>
-			<div class='PostDateAndAuthor'>$date by $author</div>
-			<div class='PostContent'>$content</div>
-</div>";
-	}
-}
-
 class PostBody extends Component {
 	public function render() {
 		return "<div class='" . $this->getClassName( 'PostBody' ) . "'>" . $this->renderChildren() . "</div>";
@@ -92,14 +77,16 @@ class RecentPosts extends Component {
 		if ( count( $posts ) < 1 ) {
 			return "<p>No posts</p>";
 		}
-		$post_config = $this->getProp( 'post' );
+		$defaultPostConfig = [ "componentType" => "PostBody", "children" => [
+			[ "componentType" => "PostTitle" ],
+			[ "componentType" => "PostDateAndAuthor" ],
+			[ "componentType" => "PostContent" ]
+		] ];
+		$post_config = null !== $this->getProp( 'post' ) ? $this->getProp( 'post' ) : $defaultPostConfig;
 		$builder = new Builder();
 		$render_blog_post = function( $post ) use ( &$post_config, &$builder ) {
-			if ( isset( $post_config ) ) {
-				$component = $builder->makeComponentWith( $post_config, $post );
-				return $component->render();
-			}
-			return ( new BlogPost( $post ) )->render();
+			$component = $builder->makeComponentWith( $post_config, $post );
+			return $component->render();
 		};
 		return "<div class='" . $this->getClassName( 'RecentPosts' ) . "'>" . implode( '', array_map( $render_blog_post, $posts ) ) . "</div>";
 	}
@@ -148,7 +135,6 @@ class Builder {
 			'LayoutComponent',
 			'RowComponent',
 			'RecentPosts',
-			'BlogPost',
 			'PostBody',
 			'PostTitle',
 			'PostDateAndAuthor',
