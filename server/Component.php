@@ -11,6 +11,14 @@ abstract class Component {
 		return isset( $this->props[ $key ] ) ? $this->props[ $key ] : $default;
 	}
 
+	protected function getPropFromParent( $key, $default = null ) {
+		$childProps = $this->getProp( 'childProps' );
+		if ( ! isset( $childProps ) ) {
+			return $default;
+		}
+		return isset( $childProps[ $key ] ) ? $childProps[ $key ] : $default;
+	}
+
 	protected function getClassName( $className ) {
 		return implode( ' ', [
 			$className,

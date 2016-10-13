@@ -55,13 +55,50 @@ class BlogPost extends Component {
 	}
 }
 
+class PostBody extends Component {
+	public function render() {
+		return "<div class='" . $this->getClassName( 'PostBody' ) . "'>" . $this->renderChildren() . "</div>";
+	}
+}
+
+class PostContent extends Component {
+	public function render() {
+		$content = $this->getPropFromParent( 'content', 'No content' );
+		return "<div class='PostContent'>$content</div>";
+	}
+}
+
+class PostDateAndAuthor extends Component {
+	public function render() {
+		$date = $this->getPropFromParent( 'date', 'No date' );
+		$author = $this->getPropFromParent( 'author', 'No author' );
+		return "<div class='PostDateAndAuthor'>$date by $author</div>";
+	}
+}
+
+class PostTitle extends Component {
+	public function render() {
+		$link = $this->getPropFromParent( 'link' );
+		$link_text = $this->getPropFromParent( 'title', 'No title' );
+		return "<h1 class='" . $this->getClassName( 'PostTitle' ) . "'>
+			<a class='PostTitle_link' href='$link'>$link_text</a>
+		</h1>";
+	}
+}
+
 class RecentPosts extends Component {
 	public function render() {
 		$posts = $this->getProp( 'posts', [] );
 		if ( count( $posts ) < 1 ) {
 			return "<p>No posts</p>";
 		}
-		$render_blog_post = function( $post ) {
+		$post_config = $this->getProp( 'post' );
+		$builder = new Builder();
+		$render_blog_post = function( $post ) use ( &$post_config, &$builder ) {
+			if ( isset( $post_config ) ) {
+				$component = $builder->makeComponentWith( $post_config, $post );
+				return $component->render();
+			}
 			return ( new BlogPost( $post ) )->render();
 		};
 		return "<div class='" . $this->getClassName( 'RecentPosts' ) . "'>" . implode( '', array_map( $render_blog_post, $posts ) ) . "</div>";
@@ -83,6 +120,20 @@ class Builder {
 		return new $componentType( $props, $children );
 	}
 
+	public function makeComponentWith( $componentConfig, $childProps = [] ) {
+		if ( ! isset( $componentConfig['componentType'] ) ) {
+			$name = isset( $componentConfig['id'] ) ? $componentConfig['id'] : json_encode( $componentConfig );
+			return $this->createElement( 'Prometheus\\NotFoundComponent', [ 'componentId' => $name ] );
+		}
+		$foundComponent = $this->getComponentById( $componentConfig['componentType'] );
+		$childComponents = isset( $componentConfig['children'] ) ? array_map( function( $child ) use ( &$childProps ) {
+			return $this->makeComponentWith( $child, $childProps );
+		}, $componentConfig['children'] ) : [];
+		$props = isset( $componentConfig['props'] ) ? $componentConfig['props'] : [];
+		$componentProps = array_merge( $props, [ 'childProps' => $childProps ] );
+		return $this->createElement( $foundComponent, $componentProps, $childComponents );
+	}
+
 	private function getComponentById( $id ) {
 		return in_array( $id, $this->getComponents() ) ? 'Prometheus\\' . $id : 'Prometheus\\NotFoundComponent';
 	}
@@ -98,6 +149,10 @@ class Builder {
 			'RowComponent',
 			'RecentPosts',
 			'BlogPost',
+			'PostBody',
+			'PostTitle',
+			'PostDateAndAuthor',
+			'PostContent',
 		];
 	}
 
