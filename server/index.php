@@ -6,7 +6,7 @@ require( './Styles.php' );
 require( './components/RowComponent/index.php' );
 require( './components/MenuWidget/index.php' );
 
-$theme = json_decode( file_get_contents( '../src/themes/kubrick.json' ), true );
+$theme = json_decode( file_get_contents( '../src/themes/twentyfifteen.json' ), true );
 $content = json_decode( file_get_contents( '../src/content/kubrick.json' ), true );
 
 $builder = new \Prometheus\Builder();

@@ -27,10 +27,6 @@ class MenuWidget extends Component {
   padding: 0;
 }
 
-.MenuWidget__link a {
-  font-size: 0.65em;
-}
-
 .MenuWidget ul {
   list-style: none;
   margin: 5px 0 0 10px;
@@ -42,11 +38,6 @@ class MenuWidget extends Component {
   padding: 0;
   list-style-type: none;
   list-style-image: none;
-}
-
-.MenuWidget__link::before {
-  font-size: 0.65em;
-  content: '• ';
 }
 ";
 	}
