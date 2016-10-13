@@ -100,7 +100,7 @@ class NotFoundComponent extends Component {
 
 class Builder {
 	public function renderElement( $component ) {
-		echo $component->render();
+		return $component->render();
 	}
 
 	public function createElement( $componentType, $props = [], $children = [] ) {
@@ -185,6 +185,6 @@ class Builder {
 	}
 
 	public function render( $themeConfig, $componentData = [] ) {
-		$this->renderElement( $this->buildComponentsFromTheme( $themeConfig, $componentData ) );
+		return $this->renderElement( $this->buildComponentsFromTheme( $themeConfig, $componentData ) );
 	}
 }
