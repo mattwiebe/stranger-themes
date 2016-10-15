@@ -97,9 +97,19 @@ function expandConfigPartials( componentConfig, partials ) {
   return componentConfig;
 }
 
+function expandConfigLayouts( componentConfig, layouts ) {
+  if ( componentConfig.layout ) {
+    if ( layouts[ componentConfig.layout ] ) {
+      return layouts[ componentConfig.layout ];
+    }
+    throw new Error( `No layout found matching ${ componentConfig.layout }` );
+  }
+  return componentConfig;
+}
+
 export function buildComponentsFromTheme( themeConfig, content ) {
   if ( ! themeConfig.pages || ! themeConfig.pages.home ) {
     return <p>themeConfig must contain a `pages.home` component!</p>
   }
-  return buildComponentFromConfig( expandConfigPartials( themeConfig.pages.home, themeConfig.partials || {} ), content );
+  return buildComponentFromConfig( expandConfigPartials( expandConfigLayouts( themeConfig.pages.home, themeConfig.layouts || {} ), themeConfig.partials || {} ), content );
 }

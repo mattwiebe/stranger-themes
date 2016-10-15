@@ -97,6 +97,18 @@
 			"text-decoration: none;"
 		]
 	},
+	"layouts": {
+		"blog": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
+			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
+				{ "partial": "header" },
+				{ "id": "contentLayout", "componentType": "RowComponent", "children": [
+					{ "id": "myPosts", "componentType": "RecentPosts" },
+					{ "partial": "sidebar" }
+				] },
+				{ "partial": "footer" }
+			] }
+		] }
+	},
 	"partials": {
 		"header": { "id": "headerLayout", "componentType": "RowComponent", "children": [
 			{ "id": "headerText", "componentType": "HeaderText", "props": { "siteTitle": "Kubrick", "siteTagline": "A classic WordPress.com theme" } }
@@ -112,15 +124,6 @@
 		] }
 	},
 	"pages": {
-		"home": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
-			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
-				{ "partial": "header" },
-				{ "id": "contentLayout", "componentType": "RowComponent", "children": [
-					{ "id": "myPosts", "componentType": "RecentPosts" },
-					{ "partial": "sidebar" }
-				] },
-				{ "partial": "footer" }
-			] }
-		] }
+		"home": { "layout": "blog" }
 	}
 }
