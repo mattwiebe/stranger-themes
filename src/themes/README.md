@@ -96,6 +96,36 @@ For example, here is a `header` partial used in a page:
 }
 ```
 
+Sometimes it will be desirable to customize a partial to be used in a particular location. In this case the partial object should be copied into the location previously occupied by the partial reference.
+
+## Page Layouts
+
+A whole page can be saved as a shared component called a "layout". These are defined in an object within the theme called `layouts` and are identical to the definition of pages (they may also contain partials), but they must be referenced in a page to see them.
+
+To use a page layout in place of defining a page directly, just replace the page definition object with one that contains the key `layout` where the value is set to the key of the layout.
+
+For example, here is a `blog` layout used as a home page:
+
+```json
+{
+	"layouts": {
+		"blog": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
+			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
+				{ "partial": "header" },
+				{ "id": "contentLayout", "componentType": "RowComponent", "children": [
+					{ "id": "myPosts", "componentType": "RecentPosts" }
+				] }
+			] }
+		] }
+	}
+	"pages": {
+		"home": { "layout": "blog" }
+	}
+}
+```
+
+Just as with partials, if one wants to customize a layout for a particular page, the layout object should be copied into the place of the page and customized directly.
+
 ## Components as props
 
 When rendering a component like `RecentPosts` we need to iterate over a data set and render a React component for each data element.
