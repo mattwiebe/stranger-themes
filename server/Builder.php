@@ -163,7 +163,7 @@ class Builder {
 			if ( isset( $partials[ $partial_key ] ) ) {
 				return $partials[ $partial_key ];
 			}
-			throw new \Exception( "No partial found matching " . $componentConfig['partial'] );
+			throw new \Exception( "No partial found matching " . $partial_key );
 		}
 		if ( isset( $componentConfig['children'] ) ) {
 			$expander = function( $child ) use ( &$partials ) {
@@ -176,12 +176,24 @@ class Builder {
 		return $componentConfig;
 	}
 
+	private function expandConfigLayouts( $componentConfig, $layouts ) {
+		if ( isset( $componentConfig['layout'] ) ) {
+			$layout_key = $componentConfig['layout'];
+			if ( isset( $layouts[ $layout_key ] ) ) {
+				return $layouts[ $layout_key ];
+			}
+			throw new \Exception( "No layout found matching " . $layout_key );
+		}
+		return $componentConfig;
+	}
+
 	private function buildComponentsFromTheme( $themeConfig, $componentData ) {
 		if ( ! isset( $themeConfig['pages']['home'] ) ) {
 			throw new \Exception( "themeConfig must contain a `pages.home` component!" );
 		}
 		$partials = isset( $themeConfig['partials'] ) ? $themeConfig['partials'] : [];
-		return $this->buildComponentFromConfig( $this->expandConfigPartials( $themeConfig['pages']['home'], $partials ), $componentData );
+		$layouts = isset( $themeConfig['layouts'] ) ? $themeConfig['layouts'] : [];
+		return $this->buildComponentFromConfig( $this->expandConfigPartials( $this->expandConfigLayouts( $themeConfig['pages']['home'], $layouts ), $partials ), $componentData );
 	}
 
 	public function render( $themeConfig, $componentData = [] ) {
