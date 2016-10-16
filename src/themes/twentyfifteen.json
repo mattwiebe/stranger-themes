@@ -140,8 +140,8 @@
 			{ "id": "footerText", "componentType": "FooterText" }
 		] }
 	},
-	"pages": {
-		"home": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
+	"templates": {
+		"blog": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
 			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
 				{ "id": "contentLayout", "componentType": "RowComponent", "children": [
 					{ "partial": "sidebar" },
@@ -156,6 +156,9 @@
 				{ "partial": "footer" }
 			] }
 		] }
+	},
+	"pages": {
+		"home": { "template": "blog" }
 	}
 }
 
