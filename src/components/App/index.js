@@ -10,22 +10,22 @@ import dataFromServer from 'src/content/kubrick.json';
 class App extends Component {
   constructor( props ) {
     super( props );
-    this.state = { themeConfig: kubrick };
+    this.state = { themeConfig: kubrick, themeName: 'kubrick' };
     this.fetchDataFromServer = this.fetchDataFromServer.bind( this );
-    this.switchToTwentyfifteen = () => this.switchToTheme(  twentyfifteen );
-    this.switchToKubrick = () => this.switchToTheme( kubrick );
-    this.changeTheme = this.changeTheme.bind( this );
+    this.switchToTwentyfifteen = () => this.switchToTheme( 'twentyfifteen', twentyfifteen );
+    this.switchToKubrick = () => this.switchToTheme( 'kubrick', kubrick );
+    this.modifyTheme = this.modifyTheme.bind( this );
   }
 
   fetchDataFromServer() {
     this.setState( { dataFromServer } );
   }
 
-  switchToTheme( themeConfig ) {
-    this.setState( { themeConfig } );
+  switchToTheme( themeName, themeConfig ) {
+    this.setState( { themeName, themeConfig } );
   }
 
-  changeTheme( themeConfig ) {
+  modifyTheme( themeConfig ) {
     this.setState( { themeConfig } );
   }
 
@@ -42,7 +42,7 @@ class App extends Component {
           { this.state.dataFromServer ? <span/> : <button onClick={ this.fetchDataFromServer }>Click to load component data</button> }
           <button onClick={ this.switchToTwentyfifteen }>Twentyfifteen</button>
           <button onClick={ this.switchToKubrick }>Kubrick</button>
-          <ThemeEditor themeConfig={ this.state.themeConfig } onChange={ this.changeTheme } />
+          <ThemeEditor themeConfig={ this.state.themeConfig } themeName={ this.state.themeName } onChange={ this.modifyTheme } />
         </div>
         <div className="App-intro">
           <Builder themeConfig={ this.state.themeConfig } componentData={ this.state.dataFromServer || {} } />
