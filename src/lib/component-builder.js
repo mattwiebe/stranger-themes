@@ -12,6 +12,7 @@ import PostContent from 'src/components/PostContent';
 import RecentPosts from 'src/components/RecentPosts';
 import LayoutComponent from 'src/components/LayoutComponent';
 import RowComponent from 'src/components/RowComponent';
+const ErrorComponent = ( { message } ) => <p>{message}</p>;
 
 const componentMap = {
   'TextWidget': TextWidget,
@@ -26,6 +27,7 @@ const componentMap = {
   'RecentPosts': RecentPosts,
   'LayoutComponent': LayoutComponent,
   'RowComponent': RowComponent,
+  'ErrorComponent': ErrorComponent,
 };
 
 function getNotFoundComponent( componentType ) {
@@ -88,7 +90,7 @@ function expandConfigPartials( componentConfig, partials ) {
     if ( partials[ componentConfig.partial ] ) {
       return partials[ componentConfig.partial ];
     }
-    throw new Error( `No partial found matching ${ componentConfig.partial }` );
+    return { componentType: 'ErrorComponent', props: { message: `No partial found matching '${componentConfig.partial}'` } };
   }
   if ( componentConfig.children ) {
     const children = componentConfig.children.map( child => expandConfigPartials( child, partials ) );
@@ -102,7 +104,7 @@ function expandConfigTemplates( componentConfig, templates ) {
     if ( templates[ componentConfig.template ] ) {
       return templates[ componentConfig.template ];
     }
-    throw new Error( `No layout found matching ${ componentConfig.template }` );
+    return { componentType: 'ErrorComponent', props: { message: `No template found matching '${componentConfig.template}'` } };
   }
   return componentConfig;
 }
