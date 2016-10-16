@@ -97,7 +97,7 @@
 			"text-decoration: none;"
 		]
 	},
-	"layouts": {
+	"templates": {
 		"blog": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
 			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
 				{ "partial": "header" },
@@ -124,6 +124,6 @@
 		] }
 	},
 	"pages": {
-		"home": { "layout": "blog" }
+		"home": { "template": "blog" }
 	}
 }

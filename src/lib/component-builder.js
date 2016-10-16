@@ -97,12 +97,12 @@ function expandConfigPartials( componentConfig, partials ) {
   return componentConfig;
 }
 
-function expandConfigLayouts( componentConfig, layouts ) {
-  if ( componentConfig.layout ) {
-    if ( layouts[ componentConfig.layout ] ) {
-      return layouts[ componentConfig.layout ];
+function expandConfigTemplates( componentConfig, templates ) {
+  if ( componentConfig.template ) {
+    if ( templates[ componentConfig.template ] ) {
+      return templates[ componentConfig.template ];
     }
-    throw new Error( `No layout found matching ${ componentConfig.layout }` );
+    throw new Error( `No layout found matching ${ componentConfig.template }` );
   }
   return componentConfig;
 }
@@ -111,5 +111,5 @@ export function buildComponentsFromTheme( themeConfig, content ) {
   if ( ! themeConfig.pages || ! themeConfig.pages.home ) {
     return <p>themeConfig must contain a `pages.home` component!</p>
   }
-  return buildComponentFromConfig( expandConfigPartials( expandConfigLayouts( themeConfig.pages.home, themeConfig.layouts || {} ), themeConfig.partials || {} ), content );
+  return buildComponentFromConfig( expandConfigPartials( expandConfigTemplates( themeConfig.pages.home, themeConfig.templates || {} ), themeConfig.partials || {} ), content );
 }

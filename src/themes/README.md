@@ -98,9 +98,9 @@ For example, here is a `header` partial used in a page:
 
 Sometimes it will be desirable to customize a partial to be used in a particular location. In this case the partial object should be copied into the location previously occupied by the partial reference.
 
-## Page Layouts
+## Page Templates
 
-A whole page can be saved as a shared component called a "layout". These are defined in an object within the theme called `layouts` and are identical to the definition of pages (they may also contain partials), but they must be referenced in a page to see them.
+A whole page can be saved as a shared component called a "layout". These are defined in an object within the theme called `templates` and are identical to the definition of pages (they may also contain partials), but they must be referenced in a page to see them.
 
 To use a page layout in place of defining a page directly, just replace the page definition object with one that contains the key `layout` where the value is set to the key of the layout.
 
@@ -108,7 +108,7 @@ For example, here is a `blog` layout used as a home page:
 
 ```json
 {
-	"layouts": {
+	"templates": {
 		"blog": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
 			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
 				{ "partial": "header" },
@@ -119,7 +119,7 @@ For example, here is a `blog` layout used as a home page:
 		] }
 	}
 	"pages": {
-		"home": { "layout": "blog" }
+		"home": { "template": "blog" }
 	}
 }
 ```
