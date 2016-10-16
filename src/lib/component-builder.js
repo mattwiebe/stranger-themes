@@ -32,7 +32,7 @@ function getNotFoundComponent( componentType ) {
   return () => <p>I could not find the component '{componentType}'!</p>;
 }
 
-function getComponentById( componentType ) {
+function getComponentByType( componentType ) {
   return componentMap[ componentType ] || getNotFoundComponent( componentType );
 }
 
@@ -43,7 +43,7 @@ function buildComponent( Component, props = {}, children = [] ) {
 function buildComponentTreeFromConfig( componentConfig, childProps = {} ) {
   const { id, componentType, children, props } = componentConfig;
   const componentId = id || shortid.generate();
-  const Component = getComponentById( componentType );
+  const Component = getComponentByType( componentType );
   const childComponents = children ? children.map( child => buildComponentTreeFromConfig( child, childProps ) ) : null;
   const componentProps = Object.assign(
     {},

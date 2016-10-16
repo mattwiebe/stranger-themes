@@ -112,7 +112,7 @@ class Builder {
 			$name = isset( $componentConfig['id'] ) ? $componentConfig['id'] : json_encode( $componentConfig );
 			return $this->createElement( 'Prometheus\\NotFoundComponent', [ 'componentId' => $name ] );
 		}
-		$foundComponent = $this->getComponentById( $componentConfig['componentType'] );
+		$foundComponent = $this->getComponentByType( $componentConfig['componentType'] );
 		$childComponents = isset( $componentConfig['children'] ) ? array_map( function( $child ) use ( &$childProps ) {
 			return $this->makeComponentWith( $child, $childProps );
 		}, $componentConfig['children'] ) : [];
@@ -121,7 +121,7 @@ class Builder {
 		return $this->createElement( $foundComponent, $componentProps, $childComponents );
 	}
 
-	private function getComponentById( $id ) {
+	private function getComponentByType( $id ) {
 		return in_array( $id, $this->getComponents() ) ? 'Prometheus\\' . $id : 'Prometheus\\NotFoundComponent';
 	}
 
@@ -147,7 +147,7 @@ class Builder {
 			$name = isset( $componentConfig['id'] ) ? $componentConfig['id'] : json_encode( $componentConfig );
 			return $this->createElement( 'Prometheus\\NotFoundComponent', [ 'componentId' => $name ] );
 		}
-		$foundComponent = $this->getComponentById( $componentConfig['componentType'] );
+		$foundComponent = $this->getComponentByType( $componentConfig['componentType'] );
 		$childComponents = isset( $componentConfig['children'] ) ? array_map( function( $child ) use ( &$componentData ) {
 			return $this->buildComponentFromConfig( $child, $componentData );
 		}, $componentConfig['children'] ) : [];
