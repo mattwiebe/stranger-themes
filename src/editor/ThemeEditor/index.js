@@ -38,7 +38,7 @@ class ThemeEditor extends Component {
   render() {
     return (
       <div className="ThemeEditor">
-        <p>Edit the theme live below!</p>
+        <p>Edit the theme live below! See <a href="https://github.com/Automattic/prometheus/blob/master/src/themes/README.md">theme docs</a> for the format.</p>
         <textarea value={ this.state.json } onChange={ this.editTheme }/>
       </div>
     );
