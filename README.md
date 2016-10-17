@@ -26,6 +26,8 @@ To start the JavaScript app, type `npm install` and then `npm run start`.
 
 To start the PHP app, type `npm run php:start`.
 
-You can read more about how a theme works in the [theme directory](./src/themes/README.md).
+The majority of the work has gone into the JSON config file that makes up a theme. You can read all about how a theme works in the [theme directory](./src/themes/README.md).
+
+## App framework
 
 This project is bootstrapped with Create React App which is described in the [React README](./REACT-README.md).
