@@ -52,7 +52,7 @@ echo "<div class='App'>
           <button onClick='switchToTwentyfifteen()'>Twentyfifteen</button>
           <button onClick='switchToKubrick()'>Kubrick</button>
         </div>
-        <div class='App-intro'>
+        <div class='PrometheusBuilder'>
 $rendered_output
         </div>
       </div>

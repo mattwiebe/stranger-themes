@@ -44,7 +44,7 @@ class App extends Component {
           <button onClick={ this.switchToKubrick } disabled={ this.state.themeName === 'kubrick' }>Kubrick</button>
           <ThemeEditor themeConfig={ this.state.themeConfig } themeName={ this.state.themeName } onChange={ this.modifyTheme } />
         </div>
-        <div className="App-intro">
+        <div className="Prometheus">
           <Builder themeConfig={ this.state.themeConfig } componentData={ this.state.dataFromServer || {} } />
         </div>
       </div>

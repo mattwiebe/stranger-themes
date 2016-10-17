@@ -20,7 +20,7 @@ class Styles {
 	}
 
 	private function buildStyleBlock( $key, $style ) {
-		return "$key{" . $this->getStyleStringFromStyleData( $style ) . "}";
+		return ".PrometheusBuilder $key{" . $this->getStyleStringFromStyleData( $style ) . "}";
 	}
 
 	private function getStyleStringFromStyleData( $style ) {

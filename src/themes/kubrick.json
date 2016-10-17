@@ -1,9 +1,5 @@
 {
 	"styles": {
-		"body": [
-			"margin: 0;",
-			"padding: 0;"
-		],
 		".siteLayout": [
 			"background-color: #e7e7e7;"
 		],

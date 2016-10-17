@@ -8,7 +8,7 @@ class Builder extends Component {
     const children = buildComponentsFromTheme( this.props.themeConfig, this.props.componentData );
     const styles = buildStylesFromTheme( this.props.themeConfig, this.props.componentData );
     return (
-      <div>
+      <div className="PrometheusBuilder">
         <Styles styles={ styles }/>
         { children }
       </div>

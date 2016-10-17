@@ -7,7 +7,7 @@ function getStyleStringFromStyleData( style ) {
 }
 
 function buildStyleBlock( key, style ) {
-  return `${ key }{${ getStyleStringFromStyleData( style ) }}`;
+  return `.PrometheusBuilder ${ key }{${ getStyleStringFromStyleData( style ) }}`;
 }
 
 export function buildStylesFromTheme( themeConfig ) {
