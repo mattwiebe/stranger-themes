@@ -117,7 +117,7 @@ For example, here is a `blog` layout used as a home page:
 				] }
 			] }
 		] }
-	}
+	},
 	"pages": {
 		"home": { "template": "blog" }
 	}
