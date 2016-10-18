@@ -19,11 +19,13 @@
     "dotenv": "2.0.0",
     "eslint": "3.5.0",
     "eslint-config-react-app": "^0.2.1",
+    "eslint-config-wpcalypso": "^0.5.0",
     "eslint-loader": "1.5.0",
     "eslint-plugin-flowtype": "2.18.1",
     "eslint-plugin-import": "1.12.0",
     "eslint-plugin-jsx-a11y": "2.2.2",
     "eslint-plugin-react": "6.3.0",
+    "eslint-plugin-wpcalypso": "^2.0.0",
     "extract-text-webpack-plugin": "1.0.1",
     "file-loader": "0.9.0",
     "filesize": "3.3.0",
@@ -85,6 +87,10 @@
     ]
   },
   "eslintConfig": {
-    "extends": "react-app"
-  }
+    "extends": "wpcalypso/react",
+		"rules": {
+			"wpcalypso/jsx-classname-namespace": 0,
+			"max-len": 0
+		}
+	}
 }
