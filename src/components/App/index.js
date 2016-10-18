@@ -3,6 +3,7 @@ import logo from 'src/logo.svg';
 import './App.css';
 import Builder from 'src/components/Builder';
 import ThemeEditor from 'src/editor/ThemeEditor';
+import ComponentEditor from 'src/editor/ComponentEditor';
 import kubrick from 'src/themes/kubrick.json';
 import twentyfifteen from 'src/themes/twentyfifteen.json';
 import dataFromServer from 'src/content/kubrick.json';
@@ -42,7 +43,10 @@ class App extends Component {
 					{ this.state.dataFromServer ? <span /> : <button onClick={ this.fetchDataFromServer }>Click to load component data</button> }
 					<button onClick={ this.switchToTwentyfifteen } disabled={ this.state.themeName === 'twentyfifteen' }>Twentyfifteen</button>
 					<button onClick={ this.switchToKubrick } disabled={ this.state.themeName === 'kubrick' }>Kubrick</button>
-					<ThemeEditor themeConfig={ this.state.themeConfig } themeName={ this.state.themeName } onChange={ this.modifyTheme } />
+					<div className="App__tools">
+						<ComponentEditor />
+						<ThemeEditor themeConfig={ this.state.themeConfig } themeName={ this.state.themeName } onChange={ this.modifyTheme } />
+					</div>
 				</div>
 				<div className="Prometheus">
 					<Builder themeConfig={ this.state.themeConfig } componentData={ this.state.dataFromServer || {} } />
