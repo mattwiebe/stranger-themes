@@ -39,7 +39,7 @@ class App extends Component {
 				<div className="App-header">
 					<img src={ logo } className="App-logo" alt="logo" />
 					<h2>Welcome to Prometheus</h2>
-					{ this.state.dataFromServer ? <span/> : <button onClick={ this.fetchDataFromServer }>Click to load component data</button> }
+					{ this.state.dataFromServer ? <span /> : <button onClick={ this.fetchDataFromServer }>Click to load component data</button> }
 					<button onClick={ this.switchToTwentyfifteen } disabled={ this.state.themeName === 'twentyfifteen' }>Twentyfifteen</button>
 					<button onClick={ this.switchToKubrick } disabled={ this.state.themeName === 'kubrick' }>Kubrick</button>
 					<ThemeEditor themeConfig={ this.state.themeConfig } themeName={ this.state.themeName } onChange={ this.modifyTheme } />

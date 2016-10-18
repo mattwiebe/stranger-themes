@@ -3,17 +3,18 @@ import classNames from 'classnames';
 import { getPropsFromParent } from 'src/lib/component-builder';
 
 function convertNewlines( content ) {
-  return content.replace( /\n/g, '<br />' );
+	return content.replace( /\n/g, '<br />' );
 }
 
-const PostContentInner = ( { content } ) => <div className="PostContent__content" dangerouslySetInnerHTML={ { __html: convertNewlines( content ) } }/>;
+// eslint-disable-next-line react/no-danger
+const PostContentInner = ( { content } ) => <div className="PostContent__content" dangerouslySetInnerHTML={ { __html: convertNewlines( content ) } } />;
 
 const PostContent = ( { content, className, componentClassName } ) => {
-  return (
-    <div className={ classNames( 'PostContent', className, componentClassName ) }>
-      <PostContentInner content={ content || 'No content' }/>
-    </div>
-  );
+	return (
+		<div className={ classNames( 'PostContent', className, componentClassName ) }>
+			<PostContentInner content={ content || 'No content' } />
+		</div>
+	);
 };
 
 const mapProps = ( { content } ) => ( { content } );

@@ -40,7 +40,7 @@ class ThemeEditor extends Component {
 		return (
 			<div className="ThemeEditor">
 				<p>Edit the theme live below! See <a href={ themeDocsUrl }>theme docs</a> for the format.</p>
-				<textarea value={ this.state.json } onChange={ this.editTheme }/>
+				<textarea value={ this.state.json } onChange={ this.editTheme } />
 			</div>
 		);
 	}
