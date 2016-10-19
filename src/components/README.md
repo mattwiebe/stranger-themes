@@ -9,6 +9,7 @@ Each theme component is a React Component which will be available to be used in 
 3. It should include a description. You can export a `description` property on the Component object (eg: `TextWidget.description = 'This is a box for text';`).
 4. All its data should come from props. There ideally should be no calls to outside libraries, unless it's just for processing data.
 5. It should include meta-data about its editable props. Rather than, or in addition to, using React's `propTypes`, you can export an `editableProps` property on the Component object which contains meta-data about each prop. The meta-data should be an object that has two properties of its own: `type` (a string describing the property type, like `'boolean'` or `'string'` or `'array'`), and `label` (a string description for that property).
+6. It must be registered in `lib/components`.
 
 Here's an example component:
 
@@ -34,4 +35,4 @@ TextWidget.editableProps = {
 export default TextWidget;
 ```
 
-For more information about how Theme Components are used see the (Theme documentation)[../src/themes/README.md].
+For more information about how Theme Components are used see the [Theme documentation](../themes/README.md).
