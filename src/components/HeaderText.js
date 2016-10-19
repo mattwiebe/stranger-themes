@@ -10,5 +10,17 @@ const HeaderText = ( { siteTitle, siteTagline, className, componentClassName } )
 	);
 };
 
+HeaderText.description = 'Header containing site title and tagline.';
+HeaderText.editableProps = {
+	siteTitle: {
+		type: 'string',
+		label: 'The site title'
+	},
+	siteTagline: {
+		type: 'string',
+		label: 'The site sub-title or tagline'
+	}
+};
+
 export default HeaderText;
 
