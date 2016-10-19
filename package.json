@@ -90,7 +90,8 @@
     "extends": "wpcalypso/react",
 		"rules": {
 			"wpcalypso/jsx-classname-namespace": 0,
-			"max-len": 0
+			"max-len": 0,
+			"no-console": 0
 		}
 	}
 }
