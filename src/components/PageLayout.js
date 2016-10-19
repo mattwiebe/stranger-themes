@@ -11,4 +11,7 @@ const PageLayout = ( { children, className, componentClassName } ) => {
 	);
 };
 
+PageLayout.description = 'A wrapper for a whole page. Always use this as the parent component for all other page elements.';
+PageLayout.hasChildren = true;
+
 export default PageLayout;

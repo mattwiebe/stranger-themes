@@ -40,5 +40,17 @@ export function getComponentByType( componentType ) {
 }
 
 export function getComponentTypes() {
-	return Object.keys( componentMap );
+	return Object.keys( componentMap ).sort();
+}
+
+export function getComponentDescription( componentType ) {
+	return getComponentByType( componentType ).description || '';
+}
+
+export function getComponentProps( componentType ) {
+	return getComponentByType( componentType ).editableProps || {};
+}
+
+export function canComponentHaveChildren( componentType ) {
+	return getComponentByType( componentType ).hasChildren || false;
 }

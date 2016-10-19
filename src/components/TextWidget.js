@@ -9,4 +9,12 @@ const TextWidget = ( { text, className, componentClassName } ) => {
 	);
 };
 
+TextWidget.description = 'A block of text or html.';
+TextWidget.editableProps = {
+	text: {
+		type: 'string',
+		label: 'The text to display.'
+	}
+};
+
 export default TextWidget;

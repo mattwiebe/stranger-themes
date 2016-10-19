@@ -10,4 +10,7 @@ const RowComponent = ( { children, className, componentClassName } ) => {
 	);
 };
 
+RowComponent.description = 'A wrapper for a row of components. Always use this as the parent component for content components.';
+RowComponent.hasChildren = true;
+
 export default RowComponent;

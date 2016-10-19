@@ -3,3 +3,9 @@
 	height: 4em;
 	font-size: 1.4em;
 }
+
+.ComponentEditor select {
+	font-size: 1.5rem;
+	margin: 0 0 10px 0;
+	width: 50%;
+}

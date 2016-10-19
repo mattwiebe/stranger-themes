@@ -9,5 +9,13 @@ const SearchWidget = ( { placeholder, className, componentClassName } ) => {
 	);
 };
 
+SearchWidget.description = 'A search field.';
+SearchWidget.editableProps = {
+	placeholder: {
+		type: 'string',
+		label: 'The placeholder text for the search field.'
+	}
+};
+
 export default SearchWidget;
 
