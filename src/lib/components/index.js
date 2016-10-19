@@ -10,6 +10,7 @@ import PostDateAndAuthor from 'src/components/PostDateAndAuthor';
 import PostContent from 'src/components/PostContent';
 import RecentPosts from 'src/components/RecentPosts';
 import LayoutComponent from 'src/components/LayoutComponent';
+import PageLayout from 'src/components/PageLayout';
 import RowComponent from 'src/components/RowComponent';
 const ErrorComponent = ( { message } ) => <p>{message}</p>;
 
@@ -25,6 +26,7 @@ const componentMap = {
 	PostContent: PostContent,
 	RecentPosts: RecentPosts,
 	LayoutComponent: LayoutComponent,
+	PageLayout: PageLayout,
 	RowComponent: RowComponent,
 	ErrorComponent: ErrorComponent,
 };

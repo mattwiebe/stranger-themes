@@ -1,9 +1,9 @@
 {
 	"styles": {
-		".siteLayout": [
+		".PageLayout": [
 			"background-color: #e7e7e7;"
 		],
-		".pageLayout": [
+		".PageLayout__content": [
 			"max-width: 760px;",
 			"margin: auto;",
 			"border: 1px solid #959596;",
@@ -94,15 +94,13 @@
 		]
 	},
 	"templates": {
-		"blog": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
-			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
-				{ "partial": "header" },
-				{ "id": "contentLayout", "componentType": "RowComponent", "children": [
-					{ "id": "myPosts", "componentType": "RecentPosts" },
-					{ "partial": "sidebar" }
-				] },
-				{ "partial": "footer" }
-			] }
+		"blog": { "id": "pageLayout", "componentType": "PageLayout", "children": [
+			{ "partial": "header" },
+			{ "id": "contentLayout", "componentType": "RowComponent", "children": [
+				{ "id": "myPosts", "componentType": "RecentPosts" },
+				{ "partial": "sidebar" }
+			] },
+			{ "partial": "footer" }
 		] }
 	},
 	"partials": {

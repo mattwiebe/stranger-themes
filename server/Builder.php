@@ -40,6 +40,12 @@ class LayoutComponent extends Component {
 	}
 }
 
+class PageLayout extends Component {
+	public function render() {
+		return "<div class='" . $this->getClassName( 'PageLayout' ) . "'><div class='PageLayout__content'>" . $this->renderChildren() . "</div></div>";
+	}
+}
+
 class PostBody extends Component {
 	public function render() {
 		return "<div class='" . $this->getClassName( 'PostBody' ) . "'>" . $this->renderChildren() . "</div>";
@@ -133,6 +139,7 @@ class Builder {
 			'FooterText',
 			'HeaderText',
 			'LayoutComponent',
+			'PageLayout',
 			'RowComponent',
 			'RecentPosts',
 			'PostBody',

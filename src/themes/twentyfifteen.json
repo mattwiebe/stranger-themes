@@ -1,6 +1,6 @@
 {
 	"styles": {
-		".siteLayout": [
+		".PageLayout": [
 			"font-family: 'Noto Serif',serif;",
 			"line-height: 1.6842;",
 			"background-color: #e7e7e7;"
@@ -137,20 +137,18 @@
 		] }
 	},
 	"templates": {
-		"blog": { "id": "siteLayout", "componentType": "LayoutComponent", "children": [
-			{ "id": "pageLayout", "componentType": "LayoutComponent", "children": [
-				{ "id": "contentLayout", "componentType": "RowComponent", "children": [
-					{ "partial": "sidebar" },
-					{ "id": "myPosts", "componentType": "RecentPosts", "props": {
-						"post": { "componentType": "PostBody", "children": [
-							{ "componentType": "PostTitle" },
-							{ "componentType": "PostContent" },
-							{ "componentType": "PostDateAndAuthor" }
-						] }
-					} }
-				] },
-				{ "partial": "footer" }
-			] }
+		"blog": { "id": "pageLayout", "componentType": "PageLayout", "children": [
+			{ "id": "contentLayout", "componentType": "RowComponent", "children": [
+				{ "partial": "sidebar" },
+				{ "id": "myPosts", "componentType": "RecentPosts", "props": {
+					"post": { "componentType": "PostBody", "children": [
+						{ "componentType": "PostTitle" },
+						{ "componentType": "PostContent" },
+						{ "componentType": "PostDateAndAuthor" }
+					] }
+				} }
+			] },
+			{ "partial": "footer" }
 		] }
 	},
 	"pages": {
