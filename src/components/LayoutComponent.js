@@ -1,12 +1,14 @@
 import React from 'react';
-import classNames from 'classnames';
 
-const LayoutComponent = ( { children, className, componentClassName } ) => {
+const LayoutComponent = ( { children, className } ) => {
 	return (
-		<div className={ classNames( 'LayoutComponent', className, componentClassName ) }>
+		<div className={ className }>
 			{ children }
 		</div>
 	);
 };
+
+LayoutComponent.description = 'A generic layout component for rendering children with no styling included.';
+LayoutComponent.hasChildren = true;
 
 export default LayoutComponent;

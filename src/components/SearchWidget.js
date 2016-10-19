@@ -1,9 +1,8 @@
 import React from 'react';
-import classNames from 'classnames';
 
-const SearchWidget = ( { placeholder, className, componentClassName } ) => {
+const SearchWidget = ( { placeholder, className } ) => {
 	return (
-		<div className={ classNames( 'SearchWidget', className, componentClassName ) }>
+		<div className={ className }>
 			<input className="SearchWidget__input" placeholder={ placeholder || 'search this site' } />
 		</div>
 	);

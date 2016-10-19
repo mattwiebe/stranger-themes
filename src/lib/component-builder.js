@@ -1,4 +1,5 @@
 import React from 'react';
+import classNames from 'classnames';
 import shortid from 'shortid';
 import { getComponentByType } from 'src/lib/components';
 
@@ -15,16 +16,16 @@ function buildComponentTreeFromConfig( componentConfig, childProps = {} ) {
 		{},
 		props || {},
 		{ childProps },
-		{ componentClassName: componentId, key: componentId }
+		{ className: classNames( componentType, componentId ), key: componentId }
 	);
 	return { Component, componentId, componentProps, childComponents, componentType };
 }
 
 export function getPropsFromParent( mapPropsToProps ) {
 	return function( Child ) {
-		const ParentProps = ( { childProps } ) => {
-			const newProps = mapPropsToProps( childProps );
-			return <Child { ...newProps } />;
+		const ParentProps = ( props ) => {
+			const newProps = mapPropsToProps( props.childProps );
+			return <Child { ...newProps } { ...props } />;
 		};
 		return ParentProps;
 	};

@@ -1,12 +1,14 @@
 import React from 'react';
-import classNames from 'classnames';
 
-const PostBody = ( { children, className, componentClassName } ) => {
+const PostBody = ( { children, className } ) => {
 	return (
-		<div className={ classNames( 'PostBody', className, componentClassName ) }>
+		<div className={ className }>
 			{ children }
 		</div>
 	);
 };
+
+PostBody.description = 'A wrapper for a post. Use PostContent, PostTitle, PostDateAndAuthor for the inside.';
+PostBody.hasChildren = true;
 
 export default PostBody;

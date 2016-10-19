@@ -1,9 +1,8 @@
 import React from 'react';
-import classNames from 'classnames';
 
-const PageLayout = ( { children, className, componentClassName } ) => {
+const PageLayout = ( { children, className } ) => {
 	return (
-		<div className={ classNames( 'PageLayout', className, componentClassName ) }>
+		<div className={ className }>
 			<div className="PageLayout__content">
 				{ children }
 			</div>

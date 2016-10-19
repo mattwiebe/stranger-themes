@@ -1,9 +1,8 @@
 import React from 'react';
-import classNames from 'classnames';
 
-const HeaderText = ( { siteTitle, siteTagline, className, componentClassName } ) => {
+const HeaderText = ( { siteTitle, siteTagline, className } ) => {
 	return (
-		<div className={ classNames( 'HeaderText', className, componentClassName ) }>
+		<div className={ className }>
 			<h1 className="HeaderText__title">{ siteTitle || 'My Website' }</h1>
 			<div className="HeaderText__tagline">{ siteTagline || 'My home on the web' }</div>
 		</div>

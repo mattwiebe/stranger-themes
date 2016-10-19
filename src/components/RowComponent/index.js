@@ -1,10 +1,9 @@
 import React from 'react';
-import classNames from 'classnames';
 import './RowComponent.css';
 
-const RowComponent = ( { children, className, componentClassName } ) => {
+const RowComponent = ( { children, className } ) => {
 	return (
-		<div className={ classNames( 'RowComponent', className, componentClassName ) }>
+		<div className={ className }>
 			{ children }
 		</div>
 	);

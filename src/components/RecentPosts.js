@@ -1,19 +1,30 @@
 import React from 'react';
-import classNames from 'classnames';
 import { makeComponentWith } from 'src/lib/component-builder';
 
-const RecentPosts = ( { posts, post, className, componentClassName } ) => {
+const RecentPosts = ( { posts, post, className } ) => {
 	const defaultPostConfig = { componentType: 'PostBody', children: [
 		{ componentType: 'PostTitle' },
 		{ componentType: 'PostDateAndAuthor' },
 		{ componentType: 'PostContent' }
 	] };
 	return (
-		<div className={ classNames( 'RecentPosts', className, componentClassName ) }>
+		<div className={ className }>
 			{ ( posts || [] ).map( postData => makeComponentWith( post || defaultPostConfig, postData ) ) }
 			{ ! posts || posts.length < 1 ? <p>No posts</p> : null }
 		</div>
 	);
+};
+
+RecentPosts.description = 'A list of posts.';
+RecentPosts.editableProps = {
+	posts: {
+		type: 'array',
+		label: 'The post data objects. Usually provided by content rather than props.'
+	},
+	post: {
+		type: 'object',
+		label: 'The component to use for rendering each post. Use PostBody and PostTitle, PostContent, etc. Defaults to a standard blog post format.'
+	}
 };
 
 export default RecentPosts;

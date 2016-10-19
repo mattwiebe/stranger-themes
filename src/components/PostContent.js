@@ -1,5 +1,4 @@
 import React from 'react';
-import classNames from 'classnames';
 import { getPropsFromParent } from 'src/lib/component-builder';
 
 function convertNewlines( content ) {
@@ -9,12 +8,20 @@ function convertNewlines( content ) {
 // eslint-disable-next-line react/no-danger
 const PostContentInner = ( { content } ) => <div className="PostContent__content" dangerouslySetInnerHTML={ { __html: convertNewlines( content ) } } />;
 
-const PostContent = ( { content, className, componentClassName } ) => {
+const PostContent = ( { content, className } ) => {
 	return (
-		<div className={ classNames( 'PostContent', className, componentClassName ) }>
+		<div className={ className }>
 			<PostContentInner content={ content || 'No content' } />
 		</div>
 	);
+};
+
+PostContent.description = 'The content of a post, rendered as html. Use inside a PostBody.';
+PostContent.editableProps = {
+	content: {
+		type: 'string',
+		label: 'The html content of a post.'
+	}
 };
 
 const mapProps = ( { content } ) => ( { content } );
