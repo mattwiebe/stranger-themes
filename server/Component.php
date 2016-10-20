@@ -19,13 +19,6 @@ abstract class Component {
 		return isset( $childProps[ $key ] ) ? $childProps[ $key ] : $default;
 	}
 
-	protected function getClassName( $className ) {
-		return implode( ' ', [
-			$className,
-			$this->getProp( 'componentId' )
-		] );
-	}
-
 	public function renderChildren() {
 		return implode( ' ', array_map( function( $child ) {
 			return $child->render();

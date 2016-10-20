@@ -11,7 +11,7 @@ class MenuWidget extends Component {
 			$text = $link['text'];
 			return "<li class='MenuWidget__link'><a href=$url>$text</a></li>";
 		}, $links ) );
-		return "<div class='" . $this->getClassName( 'MenuWidget' ) . "'>
+		return "<div class='" . $this->getProp( 'className' ) . "'>
 		$title_area
 		<ul>
 			$links_area

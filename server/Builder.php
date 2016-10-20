@@ -5,7 +5,7 @@ class HeaderText extends Component {
 	public function render() {
 		$site_title = $this->getProp( 'siteTitle', 'My Website' );
 		$site_tagline = $this->getProp( 'siteTagline', 'My home on the web' );
-		return "<div class='" . $this->getClassName( 'HeaderText' ) . "'>
+		return "<div class='" . $this->getProp( 'className' ) . "'>
       <h1 class='HeaderText__title'>$site_title</h1>
       <div class='HeaderText__tagline'>$site_tagline</div>
 </div>";
@@ -15,13 +15,13 @@ class HeaderText extends Component {
 class TextWidget extends Component {
 	public function render() {
 		$text = $this->getProp( 'text', 'This text has not been set' );
-		return "<div class='" . $this->getClassName( 'TextWidget' ) . "'>{$text}</div>";
+		return "<div class='" . $this->getProp( 'className' ) . "'>{$text}</div>";
 	}
 }
 
 class SearchWidget extends Component {
 	public function render() {
-		return "<div class='" . $this->getClassName( 'SearchWidget' ) . "'>
+		return "<div class='" . $this->getProp( 'className' ) . "'>
 		<input class='SearchWidget__input' placeholder='search this site'/>
 </div>";
 	}
@@ -30,25 +30,25 @@ class SearchWidget extends Component {
 class FooterText extends Component {
 	public function render() {
 		$text = $this->getProp( 'text', '<a href="/">Create a free website or blog at WordPress.com.</a>' );
-		return "<div class='" . $this->getClassName( 'FooterText' ) . "'>{$text}</div>";
+		return "<div class='" . $this->getProp( 'className' ) . "'>{$text}</div>";
 	}
 }
 
 class LayoutComponent extends Component {
 	public function render() {
-		return "<div class='" . $this->getClassName( 'LayoutComponent' ) . "'>" . $this->renderChildren() . "</div>";
+		return "<div class='" . $this->getProp( 'className' ) . "'>" . $this->renderChildren() . "</div>";
 	}
 }
 
 class PageLayout extends Component {
 	public function render() {
-		return "<div class='" . $this->getClassName( 'PageLayout' ) . "'><div class='PageLayout__content'>" . $this->renderChildren() . "</div></div>";
+		return "<div class='" . $this->getProp( 'className' ) . "'><div class='PageLayout__content'>" . $this->renderChildren() . "</div></div>";
 	}
 }
 
 class PostBody extends Component {
 	public function render() {
-		return "<div class='" . $this->getClassName( 'PostBody' ) . "'>" . $this->renderChildren() . "</div>";
+		return "<div class='" . $this->getProp( 'className' ) . "'>" . $this->renderChildren() . "</div>";
 	}
 }
 
@@ -71,7 +71,7 @@ class PostTitle extends Component {
 	public function render() {
 		$link = $this->getPropFromParent( 'link' );
 		$link_text = $this->getPropFromParent( 'title', 'No title' );
-		return "<h1 class='" . $this->getClassName( 'PostTitle' ) . "'>
+		return "<h1 class='" . $this->getProp( 'className' ) . "'>
 			<a class='PostTitle_link' href='$link'>$link_text</a>
 		</h1>";
 	}
@@ -94,7 +94,7 @@ class RecentPosts extends Component {
 			$component = $builder->makeComponentWith( $post_config, $post );
 			return $component->render();
 		};
-		return "<div class='" . $this->getClassName( 'RecentPosts' ) . "'>" . implode( '', array_map( $render_blog_post, $posts ) ) . "</div>";
+		return "<div class='" . $this->getProp( 'className' ) . "'>" . implode( '', array_map( $render_blog_post, $posts ) ) . "</div>";
 	}
 }
 
@@ -123,7 +123,8 @@ class Builder {
 			return $this->makeComponentWith( $child, $childProps );
 		}, $componentConfig['children'] ) : [];
 		$props = isset( $componentConfig['props'] ) ? $componentConfig['props'] : [];
-		$componentProps = array_merge( $props, [ 'childProps' => $childProps ] );
+		$className = implode( ' ', [ $componentConfig['componentType'] ] );
+		$componentProps = array_merge( $props, [ 'childProps' => $childProps, 'className' => $className ] );
 		return $this->createElement( $foundComponent, $componentProps, $childComponents );
 	}
 
@@ -160,7 +161,8 @@ class Builder {
 		}, $componentConfig['children'] ) : [];
 		$props = isset( $componentConfig['props'] ) ? $componentConfig['props'] : [];
 		$data = isset( $componentData[ $componentConfig['id'] ] ) ? $componentData[ $componentConfig['id'] ] : [];
-		$componentProps = array_merge( $props, $data, [ 'componentId' => $componentConfig['id'] ] );
+		$className = implode( ' ', [ $componentConfig['componentType'], $componentConfig['id'] ] );
+		$componentProps = array_merge( $props, $data, [ 'componentId' => $componentConfig['id'], 'className' => $className ] );
 		return $this->createElement( $foundComponent, $componentProps, $childComponents );
 	}
 
